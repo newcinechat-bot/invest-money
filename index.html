@@ -2593,7 +2593,7 @@
       const resumo = state.carrinho.map(i => `${i.tipo} (${i.numeros.join("-")})`).join(", ");
       abrirPagamento(`${state.carrinho.length} jogo(s): ${resumo}`, total, "numeros");
     }
-
+const API_URL = "https://invest-money-api.onrender.com";
     function abrirPagamento(descricao, subtotal, escopo = "todos") {
       const codInput = (state.cupomRascunho || "").trim().toUpperCase();
       const consumo = codInput ? consumirCupomLocal(codInput, escopo, subtotal) : { codigo: "", desconto: 0, totalFinal: Number(subtotal || 0) };
@@ -2615,7 +2615,25 @@
 
       registrarMovimentacaoVenda(descricao, consumo.totalFinal);
       saveState();
-
+(async () => {
+  try {
+    const resp = await fetch(`${API_URL}/api/pix/cobrar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        codigo,
+        descricao,
+        valor: consumo.totalFinal,
+        cupom: consumo.codigo,
+        escopo
+      })
+    });
+    if (!resp.ok) return;
+    const dados = await resp.json();
+    const pixReal = dados.pixCopiaECola || dados.payload || dados.brCode;
+    if (pixReal && pxEl) pxEl.value = pixReal;
+  } catch (_) {}
+})();
       const dEl = document.getElementById("pgto-descricao");
       const vEl = document.getElementById("pgto-valor");
       const pxEl = document.getElementById("pix-code-input");
