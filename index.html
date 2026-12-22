@@ -6,434 +6,3416 @@
   <title>Invest Money Premiada</title>
   <style>
     :root {
-      --bg: #08172c;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --blue: #0b5ed7;
-      --blue-dark: #084298;
-      --gold: #f5b700;
-      --ok: #15803d;
-      --err: #b91c1c;
-      --border: #dbe3ef;
+      --navy: #0B2E6F;
+      --royal: #1565C0;
+      --electric: #1E88E5;
+      --ice: #E3F2FD;
+      --gold: #FFC107;
+      --gold-light: #FFD54F;
+      --bg: #0b1220;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --live: #ef4444;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: linear-gradient(180deg, #061224 0%, #0d274d 45%, #eef3f9 45%, #eef3f9 100%);
-      color: var(--ink);
-      min-height: 100vh;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .app { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
-    .topbar {
-      background: #0b2242;
-      color: #fff;
-      border-radius: 16px;
-      padding: 12px 14px;
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background: #f8fafc;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 24px 68px rgba(2, 6, 23, 0.58);
+      border-inline: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    /* Camada de balões 3D opacos: restrita exclusivamente à tela inicial */
+    #baloes-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+      display: none;
+    }
+
+    .balao {
+      position: absolute;
+      bottom: -115px;
+      width: 60px;
+      height: 88px;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      animation: subirBalao var(--dur, 9s) linear forwards;
+      user-select: none;
+      opacity: 1;
+      filter: drop-shadow(0 12px 18px rgba(11, 46, 111, 0.36));
+    }
+
+    .balao-corpo {
+      position: relative;
+      width: 58px;
+      height: 68px;
+      border-radius: 50% 50% 46% 46% / 44% 44% 56% 56%;
+      background: radial-gradient(circle at 28% 24%, #ffffff 0%, var(--b-highlight, #ffe58f) 14%, var(--b-base, #1565C0) 54%, var(--b-shadow, #081e47) 100%);
+      box-shadow:
+        inset -9px -12px 18px rgba(5, 16, 40, 0.45),
+        inset 6px 6px 12px rgba(255, 255, 255, 0.55);
+      opacity: 1;
+    }
+
+    .balao-corpo::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      width: 14px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.15));
+      transform: rotate(-24deg);
+    }
+
+    .balao-corpo::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid var(--b-shadow, #081e47);
+    }
+
+    .balao-fio { width: 14px; height: 22px; margin-top: 5px; opacity: 1; }
+
+    .balao.tema-ouro { --b-highlight: #fff3b0; --b-base: #ffb300; --b-shadow: #9a5b00; }
+    .balao.tema-royal { --b-highlight: #90caf9; --b-base: #1565C0; --b-shadow: #082356; }
+    .balao.tema-marinho { --b-highlight: #64b5f6; --b-base: #0B2E6F; --b-shadow: #041330; }
+    .balao.tema-coral { --b-highlight: #ffcdd2; --b-base: #e53935; --b-shadow: #7f1010; }
+    .balao.tema-esmeralda { --b-highlight: #a7f3d0; --b-base: #059669; --b-shadow: #064e3b; }
+
+    @keyframes subirBalao {
+      0% { transform: translateY(0) translateX(0) rotate(-2deg); opacity: 1; }
+      25% { transform: translateY(-28vh) translateX(calc(var(--drift, 14px) * 0.7)) rotate(3deg); opacity: 1; }
+      50% { transform: translateY(-56vh) translateX(var(--drift, 14px)) rotate(-3deg); opacity: 1; }
+      75% { transform: translateY(-84vh) translateX(calc(var(--drift, 14px) * 0.4)) rotate(2deg); opacity: 1; }
+      99.9% { transform: translateY(-116vh) translateX(calc(var(--drift, 14px) * -0.5)) rotate(-2deg); opacity: 1; }
+      100% { transform: translateY(-118vh) translateX(calc(var(--drift, 14px) * -0.5)) rotate(-2deg); opacity: 0; }
+    }
+
+    /* Cabeçalho */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      gap: 8px;
     }
-    .brand { font-weight: 800; font-size: 15px; line-height: 1.1; }
-    .brand span { display: block; font-size: 10px; letter-spacing: 1.5px; color: var(--gold); }
-    .live { background: rgba(239,68,68,0.18); color: #fecaca; border: 1px solid rgba(248,113,113,0.4); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+
+    .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
-      color: #fff; font-weight: 700; cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ice);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.65);
-      display: none; z-index: 60;
+
+    .brand-title { font-weight: 900; color: var(--navy); font-size: 16px; line-height: 1.05; }
+    .brand-sub { font-size: 10px; letter-spacing: 0.12em; color: var(--royal); font-weight: 700; }
+
+    .live-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .drawer-backdrop.aberto { display: block; }
-    .drawer {
-      position: fixed; top: 0; left: 0; width: 290px; max-width: 85vw; height: 100%;
-      background: #0b2242; color: #fff; padding: 20px 16px;
-      transform: translateX(-100%); transition: transform 0.2s ease;
-      display: flex; flex-direction: column; gap: 8px; z-index: 70;
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--live);
+      animation: pulseLive 1.2s ease-in-out infinite;
     }
-    .drawer.aberto { transform: translateX(0); }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .drawer-item {
-      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06);
-      color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+
+    @keyframes pulseLive {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
     }
-    .drawer-item:hover { background: rgba(255,255,255,0.14); }
-    .card {
-      background: var(--card);
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2px solid var(--royal);
+      background: var(--ice);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Hero e faixa rolante */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, var(--navy), var(--royal) 60%, var(--electric));
+      color: #ffffff;
+      padding: 16px 16px 26px;
+      overflow: hidden;
+    }
+
+    .badge-top {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .marquee-wrap {
+      margin: 10px 0;
+      background: #08204d;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      position: relative;
+      z-index: 15;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 28px;
+      white-space: nowrap;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      animation: marquee 5s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .vitrine-outer {
+      position: relative;
+      z-index: 15;
+      margin: 10px 0 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .vitrine-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 4px 32px 6px 2px;
+      scrollbar-width: none;
+    }
+
+    .vitrine-wrap::-webkit-scrollbar { display: none; }
+
+    .vitrine-item {
+      flex: 0 0 auto;
+      width: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .vitrine-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .vitrine-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: #08204d;
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .vitrine-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+    .verified-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--electric), var(--navy));
+      border: 1.5px solid var(--gold-light);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .vitrine-nome {
+      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 56px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ice);
+    }
+
+    .vitrine-scroll-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-62%);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 213, 79, 0.7);
+      background: rgba(8, 32, 77, 0.92);
+      color: var(--gold-light);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 16;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .coin {
+      position: absolute;
+      z-index: 20;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      animation: floatCoin 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .coin.c1 { top: 10px; right: 12px; }
+    .coin.c2 { bottom: 10px; left: 12px; animation-delay: 1.1s; }
+
+    @keyframes floatCoin {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .hero-main h1 { font-size: 26px; line-height: 1.08; font-weight: 900; }
+    .hero-main p { font-size: 13px; color: var(--ice); margin-top: 6px; }
+
+    .hero-coin-3d-wrap {
+      width: 66px;
+      height: 66px;
+      perspective: 700px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-coin-3d {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 25%, #fff9db 0%, var(--gold-light) 38%, var(--gold) 72%, #b47b00 100%);
+      border: 3px solid #ffe885;
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.34),
+        inset 0 0 0 2px rgba(11, 46, 111, 0.22),
+        inset -4px -5px 10px rgba(120, 72, 0, 0.45);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      animation: girarMoeda3D 9s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes girarMoeda3D {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .prize-card {
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prize-main {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy);
+    }
+
+    #display-premio-principal {
+      font-size: 30px;
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin: 2px 0;
+    }
+
+    #countdown-sorteio,
+    .countdown-pill {
+      margin-top: 6px;
+      background: rgba(11, 46, 111, 0.18);
+      border: 1px solid rgba(11, 46, 111, 0.28);
+      color: #0B2E6F;
+      border-radius: 10px;
+      padding: 5px 7px;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .prize-draw {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    #display-sorteio-foto.prize-thumb {
+      width: 100%;
+      height: 64px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 10px;
+      margin-top: 6px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .tela-app { padding: 16px; }
+
+    .section-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 14px 18px;
+      margin-top: -12px;
+      position: relative;
+      z-index: 12;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 28px rgba(11, 46, 111, 0.08);
+    }
+
+    .qty-box { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 14px 0; }
+    .qty-num { font-size: 38px; font-weight: 900; color: var(--navy); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+
+    .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+
+    .pack {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      background: #ffffff;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pack.active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #fffdf4 0%, var(--ice) 100%);
+      box-shadow: 0 6px 16px rgba(11, 46, 111, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .repeat-btn {
+      width: 100%;
+      border: 1.5px dashed var(--royal);
+      border-radius: 12px;
+      padding: 9px 12px;
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      background: linear-gradient(90deg, var(--navy), var(--royal));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 8px 18px rgba(11, 46, 111, 0.22);
+    }
+
+    .btn-gold {
+      width: 100%;
+      border: 1px solid rgba(180, 123, 0, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 6px 16px rgba(255, 193, 7, 0.26);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    .grid-100 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 12px;
+      padding-bottom: 260px;
+    }
+
+    .num-ball {
+      aspect-ratio: 1;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .num-ball.selected {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border-color: var(--navy);
+    }
+
+    .reserva-timer-box {
+      margin-top: 8px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      display: none;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 16px 18px;
+      border-radius: 22px 22px 0 0;
+      z-index: 35;
+    }
+
+    .slots { display: flex; gap: 8px; margin: 8px 0; }
+
+    .slot {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .slot.filled { border-style: solid; background: var(--gold); color: var(--navy); }
+
+    .live-badge-plat {
+      background: #08204d;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .live-player-box {
+      margin-top: 12px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 220px;
       border-radius: 18px;
+      background: radial-gradient(circle at 50% 25%, #163a7a 0%, #09152b 75%);
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: #ffffff;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(11, 46, 111, 0.35);
+    }
+
+    .live-player-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      position: absolute;
+      inset: 0;
+    }
+
+    .live-panel {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .live-balls-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .live-ball {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--royal), var(--navy));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(11, 46, 111, 0.25);
+    }
+
+    .live-ball.premiada {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .winner-card {
+      margin-top: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1.5px solid var(--gold);
+    }
+
+    .hist-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #071b40, #0B2E6F 75%, #1565C0);
+      border: 1px solid rgba(255, 213, 79, 0.55);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .preview-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preview-step-tag {
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .preview-balao-card { display: flex; align-items: center; gap: 10px; }
+
+    .preview-balao-mini {
+      width: 34px;
+      height: 40px;
+      border-radius: 50% 50% 46% 46% / 44% 44% 56% 56%;
+      background: radial-gradient(circle at 30% 25%, #fff9db 0%, #ffd54f 35%, #f59e0b 80%, #9a5b00 100%);
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .preview-faixa-pill {
+      background: #041330;
+      border: 1px solid rgba(255, 213, 79, 0.6);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-vitrine-center { display: flex; align-items: center; gap: 12px; }
+
+    .canais-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+
+    .canal-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 8px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .canal-check input { width: auto; margin: 0; }
+
+    .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 60; display: none; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 84%;
+      max-width: 340px;
+      height: 100vh;
+      background: #ffffff;
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #ffffff;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(8,23,44,0.12);
-      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    h1, h2, h3 { margin: 0 0 8px; }
-    .muted { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-    .pacotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .pacote {
-      border: 2px solid var(--border); border-radius: 14px; padding: 10px 6px;
-      text-align: center; cursor: pointer; background: #f8fafc;
+
+    .drawer-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 13px 18px;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
     }
-    .pacote.ativo { border-color: var(--blue); background: #eff6ff; }
-    .pacote strong { display: block; font-size: 15px; }
-    .pacote span { font-size: 11px; color: var(--muted); }
-    .pacote em { display: block; font-style: normal; font-weight: 800; color: var(--blue-dark); margin-top: 3px; font-size: 13px; }
-    .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; color: #334155; }
-    input {
-      width: 100%; padding: 11px 12px; border-radius: 11px;
-      border: 1px solid #cbd5e1; font-size: 14px;
+
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 92%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      z-index: 80;
+      display: none;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
     }
-    .row { display: flex; gap: 8px; align-items: center; }
-    .btn {
-      width: 100%; padding: 13px 16px; border-radius: 12px; border: 0;
-      font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 10px;
+
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-top: 10px; margin-bottom: 4px; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 14px;
+      background: #ffffff;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-gold { background: var(--gold); color: #0f172a; }
-    .btn-soft { background: #e2e8f0; color: #0f172a; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.72);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80;
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 95;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
     }
-    .modal-backdrop.aberto { display: flex; }
-    .modal {
-      width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
-      background: #fff; border-radius: 18px; padding: 18px; position: relative;
+
+    .toast.ok { background: var(--ok); }
+
+    .info-box {
+      background: var(--ice);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--navy);
+      margin-top: 10px;
     }
-    .close-x {
-      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
-      border-radius: 999px; border: 0; background: #f1f5f9; font-weight: 800; cursor: pointer;
+
+    .cupom-status {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: none;
     }
-    .qr-box {
-      margin: 12px auto; width: 210px; height: 210px; border: 1px solid var(--border);
-      border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      background: #f8fafc; overflow: hidden;
+
+    .cupom-status.ok {
+      display: block;
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
     }
-    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
-    .status {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      font-size: 13px; font-weight: 700; display: none;
+
+    .cupom-status.err {
+      display: block;
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
     }
-    .status.ok { display: block; background: #dcfce7; color: var(--ok); }
-    .status.err { display: block; background: #fee2e2; color: var(--err); }
-    .status.info { display: block; background: #e0f2fe; color: #075985; }
+
+    .list-row {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .small-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--ice);
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .comprovante-paper {
+      border: 2px dashed var(--navy);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .comprovante-code {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .social-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; text-align: center; }
+    .social-footer-title { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 8px; }
+    .social-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px 6px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--navy);
+    }
+
+    .social-link.wa { background: #16a34a; }
+    .social-link.ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+    .social-link.fb { background: #1877f2; }
+    .social-link.yt { background: #dc2626; }
+
+    .adm-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .adm-kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; }
+    .adm-kpi-lbl { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .adm-kpi-val { font-size: 15px; font-weight: 900; color: var(--navy); margin-top: 2px; }
+    .adm-chart-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px; margin-top: 10px; }
+    .adm-chart-title { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .adm-canvas { width: 100%; height: 145px; display: block; background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; }
+
     @media print {
-      body { background: #fff; padding: 0; }
-      .app, .drawer, .drawer-backdrop, .close-x, .btn { display: none !important; }
-      .modal-backdrop.aberto { position: static; background: #fff; padding: 0; }
-      .modal { box-shadow: none; max-width: 100%; }
+      body * { visibility: hidden !important; }
+      #modal-comprovante, #modal-comprovante * { visibility: visible !important; }
+      #modal-comprovante {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        display: block !important;
+        border: none !important;
+      }
+      #modal-comprovante .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="fecharDrawer()"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-header">
-      <div class="brand">Invest Money <span>MENU PRINCIPAL</span></div>
-      <button class="icon-btn" type="button" onclick="fecharDrawer()">✕</button>
-    </div>
-    <button class="drawer-item" type="button" onclick="irParaSecao('secPacotes')">🎟️ Números e Pacotes</button>
-    <button class="drawer-item" type="button" onclick="irParaSecao('secExtras')">🏪 Balões, Parceiros e Vitrine</button>
-    <button class="drawer-item" type="button" onclick="fecharDrawer(); abrirPerfil();">👤 Editar Perfil / CPF</button>
-    <button class="drawer-item" type="button" onclick="fecharDrawer(); abrirModal('modalPix');">🧾 Ver / Imprimir Comprovante</button>
-    <button class="drawer-item" type="button" onclick="enviarWhatsAppSuporte()">💬 Suporte no WhatsApp</button>
-  </aside>
+  <div id="baloes-layer" aria-hidden="true"></div>
 
-  <div class="app">
-    <div class="topbar">
-      <button class="icon-btn" type="button" onclick="abrirDrawer()" title="Menu">☰</button>
-      <div class="brand">Invest Money <span>PREMIADA</span></div>
-      <div class="row">
-        <span class="live">● AO VIVO</span>
-        <button class="icon-btn" type="button" onclick="abrirPerfil()" title="Editar Perfil">👤</button>
+  <div class="app-shell">
+    <header>
+      <div class="hdr-left">
+        <button class="icon-btn" type="button" onclick="abrirMenu()" aria-label="Abrir menu">☰</button>
+        <div>
+          <div class="brand-title">Invest Money</div>
+          <div class="brand-sub">PREMIADA</div>
+        </div>
       </div>
-    </div>
-
-    <div class="card" id="secPacotes">
-      <h2>Garanta sua sorte agora</h2>
-      <p class="muted">Escolha um pacote e gere o PIX real via Asaas conectado ao backend no Render.</p>
-
-      <div class="pacotes" id="pacotes">
-        <button type="button" class="pacote" data-sku="numeros_1" data-qtd="1" data-valor="7.99" onclick="selecionarPacote(this)">
-          <strong>1</strong><span>Número</span><em>R$ 7,99</em>
+      <div class="hdr-right">
+        <button class="live-pill-btn" type="button" onclick="mostrarTela('tela-aovivo')" aria-label="Abrir Transmissão ao Vivo">
+          <span class="live-dot"></span>AO VIVO
         </button>
-        <button type="button" class="pacote" data-sku="numeros_3" data-qtd="3" data-valor="19.99" onclick="selecionarPacote(this)">
-          <strong>3</strong><span>Números</span><em>R$ 19,99</em>
-        </button>
-        <button type="button" class="pacote ativo" data-sku="numeros_10" data-qtd="10" data-valor="59.99" onclick="selecionarPacote(this)">
-          <strong>10</strong><span>Números</span><em>R$ 59,99</em>
+        <button class="avatar-btn" type="button" title="Editar perfil" onclick="abrirModal('modal-perfil')" aria-label="Editar perfil">
+          <img id="hdr-avatar-img" src="" alt="Perfil" style="display:none;" />
+          <span id="hdr-avatar-fallback" style="font-weight:800;color:#0B2E6F;">👤</span>
         </button>
       </div>
+    </header>
 
-      <div id="secExtras">
-        <p class="muted" style="margin-bottom:6px;">Outros planos e destaques:</p>
-        <div class="extras">
-          <button type="button" class="pacote" data-sku="balao_1" data-qtd="1" data-valor="9.99" onclick="selecionarPacote(this)">
-            <strong>Balão</strong><span>Extra</span><em>R$ 9,99</em>
-          </button>
-          <button type="button" class="pacote" data-sku="parceiros" data-qtd="1" data-valor="79.90" onclick="selecionarPacote(this)">
-            <strong>Parceiro</strong><span>Plano</span><em>R$ 79,90</em>
-          </button>
-          <button type="button" class="pacote" data-sku="vitrine" data-qtd="1" data-valor="199.90" onclick="selecionarPacote(this)">
-            <strong>Vitrine</strong><span>Destaque</span><em>R$ 199,90</em>
-          </button>
+    <!-- TELA INÍCIO -->
+    <section id="tela-inicio" class="tela-app" style="display:block; padding:0;">
+      <div class="hero">
+        <div class="coin c1">$</div>
+        <div class="coin c2">$</div>
+        <div class="badge-top">✨ Oportunidade exclusiva liberada para você!</div>
+
+        <div class="marquee-wrap">
+          <div id="marquee-track" class="marquee-track"></div>
+        </div>
+
+        <div class="vitrine-outer">
+          <div id="vitrine-track" class="vitrine-wrap" aria-label="Vitrine de empresas"></div>
+          <button class="vitrine-scroll-btn" type="button" onclick="rolarVitrineDireita()" aria-label="Ver mais empresas">›</button>
+        </div>
+
+        <div class="hero-main">
+          <div>
+            <h1>Chegou a Invest Money Premiada</h1>
+            <p>A sua chance de concorrer a prêmios e multiplicar suas oportunidades.</p>
+          </div>
+          <div class="hero-coin-3d-wrap" aria-hidden="true">
+            <div class="hero-coin-3d">$</div>
+          </div>
+        </div>
+
+        <div class="prizes-grid">
+          <div class="prize-card prize-main">
+            <div style="font-size:10px;font-weight:800;letter-spacing:.08em;">PRÊMIO PRINCIPAL</div>
+            <div id="display-premio-principal">A definir</div>
+            <div>
+              <div style="font-size:11px;font-weight:700;">• Sorteio mensal</div>
+              <div id="countdown-sorteio" class="countdown-pill">00d 00:00:00</div>
+            </div>
+          </div>
+          <div class="prize-card prize-draw">
+            <div style="font-size:10px;font-weight:800;letter-spacing:.08em;">SORTEIO</div>
+            <div id="display-sorteio-nome" style="font-size:14px;font-weight:800;">Prêmio em destaque</div>
+            <img id="display-sorteio-foto" class="prize-thumb" src="" alt="Foto do sorteio" style="display:none;" />
+          </div>
         </div>
       </div>
 
-      <label for="checkoutNome">Nome completo</label>
-      <input id="checkoutNome" type="text" placeholder="Seu nome completo" />
+      <div class="section-card">
+        <div style="text-align:center;font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--navy);">GARANTA SUA SORTE AGORA</div>
+        <div class="qty-box">
+          <button class="icon-btn" type="button" onclick="alterarQtd(-1)">-</button>
+          <div>
+            <div id="qtd-display" class="qty-num">10</div>
+            <div style="text-align:center;font-size:11px;font-weight:700;color:var(--muted);">NÚMEROS</div>
+          </div>
+          <button class="icon-btn" type="button" onclick="alterarQtd(1)">+</button>
+        </div>
 
-      <label for="checkoutCpf">CPF ou CNPJ (obrigatório para PIX Asaas)</label>
-      <input id="checkoutCpf" type="text" inputmode="numeric" placeholder="Somente números ou formatado" />
+        <div id="total-selecionado" style="text-align:center;font-size:13px;font-weight:700;color:var(--navy);"></div>
 
-      <label for="checkoutFone">WhatsApp / Telefone</label>
-      <input id="checkoutFone" type="text" inputmode="tel" placeholder="(61) 99999-9999" />
+        <div class="packs">
+          <button class="pack" type="button" onclick="setQtd(1)">
+            <div style="font-size:20px;font-weight:900;color:var(--navy);">1</div>
+            <div style="font-size:10px;color:var(--muted);">NÚMERO</div>
+            <div id="preco-pack-1" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 7,99</div>
+          </button>
+          <button class="pack" type="button" onclick="setQtd(3)">
+            <div style="font-size:20px;font-weight:900;color:var(--navy);">3</div>
+            <div style="font-size:10px;color:var(--muted);">NÚMEROS</div>
+            <div id="preco-pack-3" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 19,99</div>
+          </button>
+          <button class="pack active" type="button" onclick="setQtd(10)">
+            <div style="font-size:20px;font-weight:900;color:var(--navy);">10</div>
+            <div style="font-size:10px;color:var(--muted);">NÚMEROS</div>
+            <div id="preco-pack-10" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 59,99</div>
+          </button>
+        </div>
 
-      <label for="checkoutCupom">Cupom (opcional)</label>
-      <input id="checkoutCupom" type="text" placeholder="Ex: VIP10" />
+        <button class="repeat-btn" type="button" onclick="repetirMeusNumeros()">↻ Repetir meus números</button>
 
-      <button class="btn btn-primary" type="button" id="btnGerarPix" onclick="gerarCheckoutPix()">
-        Gerar PIX Asaas
-      </button>
-      <div class="status" id="mainStatus"></div>
-    </div>
-  </div>
+        <button class="btn-primary" type="button" onclick="irPagamentoDireto()">CONTINUAR →</button>
+        <div class="two-cols">
+          <button class="btn-gold" type="button" onclick="mostrarTela('tela-bilhetes')">🎟️ Bilhetes</button>
+          <button class="btn-ghost" type="button" onclick="mostrarTela('tela-sorteios')">🏆 Sorteios e Prêmios</button>
+        </div>
 
-  <!-- Modal PIX -->
-  <div class="modal-backdrop" id="modalPix">
-    <div class="modal">
-      <button class="close-x" type="button" onclick="fecharModal('modalPix')">✕</button>
-      <h3>Pagamento PIX Asaas</h3>
-      <p class="muted" id="pixResumo">Pedido aguardando geração.</p>
+        <div class="info-box" style="text-align:center;margin-top:14px;">
+          Sorteio realizado via Loteria Federal • Pagamento processado via Asaas.
+        </div>
 
-      <div class="qr-box" id="pixQrBox">
-        <span class="muted" style="margin:0;">QR Code</span>
+        <footer class="social-footer" aria-label="Redes sociais">
+          <div class="social-footer-title">ACOMPANHE NOSSAS REDES</div>
+          <div class="social-grid">
+            <a class="social-link wa" href="https://api.whatsapp.com/send?phone=5561993479723&text=Ol%C3%A1!%20Vim%20pelo%20Invest%20Money%20Premiada." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="social-link ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="social-link fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="social-link yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- TELA AO VIVO -->
+    <section id="tela-aovivo" class="tela-app" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-inicio')">←</button>
+        <h2 style="font-size:17px;font-weight:900;color:var(--navy);">Transmissão ao Vivo</h2>
+        <span id="live-badge-plataforma" class="live-badge-plat">YouTube</span>
       </div>
 
-      <label for="pixCodigoInput">Chave / Código PIX Asaas</label>
-      <input id="pixCodigoInput" type="text" readonly />
+      <div id="live-player-container" class="live-player-box"></div>
 
-      <button class="btn btn-primary" type="button" onclick="copiarPix()">Copiar chave PIX</button>
-      <button class="btn btn-gold" type="button" onclick="consultarStatusPedido()">Verificar pagamento (Supabase)</button>
-      <button class="btn btn-soft" type="button" onclick="window.print()">Ver / Salvar Comprovante (PDF)</button>
-      <button class="btn btn-soft" type="button" onclick="enviarComprovanteWhatsApp()">Enviar comprovante no WhatsApp</button>
-      <div class="status" id="pixStatus"></div>
-    </div>
+      <div class="live-panel">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);">PRÊMIO EM DISPUTA</div>
+        <div id="live-premio-em-jogo" style="font-size:18px;font-weight:900;color:var(--navy);margin-top:2px;">Prêmio Principal</div>
+
+        <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:14px;">Bolinhas Sorteadas</div>
+        <div id="live-bolinhas-sorteadas" class="live-balls-row"></div>
+
+        <div style="font-size:12px;font-weight:800;color:var(--navy);margin-top:14px;">Bolinhas Premiadas</div>
+        <div id="live-bolinhas-premiadas" class="live-balls-row"></div>
+
+        <div class="winner-card">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--gold-light);">🏆 GANHADOR DO SORTEIO</div>
+          <div id="live-ganhador" style="font-size:16px;font-weight:900;margin-top:4px;">Aguardando definição</div>
+        </div>
+      </div>
+
+      <div class="live-panel" style="margin-top:14px;">
+        <div style="font-size:13px;font-weight:900;color:var(--navy);">📜 Histórico Auditável de Sorteios</div>
+        <div id="live-historico-lista" style="margin-top:6px;"></div>
+      </div>
+    </section>
+
+    <!-- TELA BILHETES (01 a 100) -->
+    <section id="tela-bilhetes" class="tela-app" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-inicio')">←</button>
+        <h2 style="font-size:18px;font-weight:900;color:var(--navy);">Bilhetes</h2>
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-carrinho')">🛒 <span id="badge-cart-1" style="font-size:12px;margin-left:3px;">0</span></button>
+      </div>
+      <div class="info-box" style="margin-top:12px;">
+        <strong>Concurso <span id="lbl-concurso-1">3100</span></strong> • Sorteio: <span id="lbl-data-1">01/01/2027</span><br />
+        Escolha <strong>3 números</strong> de 01 a 100 para o seu bilhete.
+      </div>
+      <div id="reserva-timer-bilhetes" class="reserva-timer-box">⏳ Reserva temporária expira em 10:00</div>
+      <button class="btn-ghost" type="button" onclick="sortearAleatorios('bilhetes')">🎲 Jogar pra mim (3 números)</button>
+      <div id="grid-bilhetes" class="grid-100"></div>
+      <div class="bottom-bar">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Meu jogo (Bilhete)</strong>
+          <button class="small-btn" type="button" onclick="limparSelecao('bilhetes')">↻ Limpar</button>
+        </div>
+        <div id="slots-bilhetes" class="slots"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span id="preco-bilhetes" style="font-size:18px;font-weight:900;">R$ 0,00</span>
+          <span id="count-bilhetes" style="font-size:12px;color:var(--gold-light);">0/3</span>
+        </div>
+        <button class="btn-gold" type="button" onclick="adicionarJogoCarrinho('bilhetes')">Adicionar Bilhete ao Carrinho</button>
+      </div>
+    </section>
+
+    <!-- TELA SORTEIOS E PRÊMIOS (01 a 100) -->
+    <section id="tela-sorteios" class="tela-app" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-inicio')">←</button>
+        <h2 style="font-size:18px;font-weight:900;color:var(--navy);">Sorteios e Prêmios</h2>
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-carrinho')">🛒 <span id="badge-cart-2" style="font-size:12px;margin-left:3px;">0</span></button>
+      </div>
+      <div class="info-box" style="margin-top:12px;">
+        <div id="sorteio-destaque-nome" style="font-size:16px;font-weight:900;">Prêmio em destaque</div>
+        <img id="sorteio-destaque-foto" src="" alt="Prêmio do sorteio" style="width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-top:8px;display:none;" />
+        <div style="margin-top:8px;">Escolha <strong>3 números</strong> de 01 a 100 para concorrer.</div>
+      </div>
+      <div id="reserva-timer-sorteios" class="reserva-timer-box">⏳ Reserva temporária expira em 10:00</div>
+      <button class="btn-ghost" type="button" onclick="sortearAleatorios('sorteios')">🎲 Jogar pra mim (3 números)</button>
+      <div id="grid-sorteios" class="grid-100"></div>
+      <div class="bottom-bar">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Meu jogo (Sorteio)</strong>
+          <button class="small-btn" type="button" onclick="limparSelecao('sorteios')">↻ Limpar</button>
+        </div>
+        <div id="slots-sorteios" class="slots"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span id="preco-sorteios" style="font-size:18px;font-weight:900;">R$ 0,00</span>
+          <span id="count-sorteios" style="font-size:12px;color:var(--gold-light);">0/3</span>
+        </div>
+        <button class="btn-gold" type="button" onclick="adicionarJogoCarrinho('sorteios')">Adicionar ao Carrinho</button>
+      </div>
+    </section>
+
+    <!-- TELA CARRINHO -->
+    <section id="tela-carrinho" class="tela-app" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-bilhetes')">←</button>
+        <h2 style="font-size:18px;font-weight:900;color:var(--navy);">Meu Carrinho</h2>
+        <div style="width:38px;"></div>
+      </div>
+      <div id="lista-carrinho" style="margin-top:12px;"></div>
+      <label for="carrinho-cupom">Código de convite ou desconto (opcional)</label>
+      <div style="display:flex;gap:8px;">
+        <input id="carrinho-cupom" type="text" placeholder="Ex: INVEST10" oninput="onCupomInput('carrinho', this.value)" />
+        <button class="small-btn" type="button" onclick="validarCupomUI('carrinho')">Aplicar</button>
+      </div>
+      <div id="status-cupom-carrinho" class="cupom-status"></div>
+      <button class="btn-ghost" type="button" onclick="mostrarTela('tela-bilhetes')">+ Escolher mais números</button>
+      <button id="btn-comprar-carrinho" class="btn-primary" type="button" onclick="irPagamentoCarrinho()">Comprar →</button>
+    </section>
+
+    <!-- TELA CONVITE -->
+    <section id="tela-convite" class="tela-app" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-inicio')">←</button>
+        <h2 style="font-size:18px;font-weight:900;color:var(--navy);">Convite</h2>
+        <div style="width:38px;"></div>
+      </div>
+      <div class="info-box" style="margin-top:14px;">
+        <h3 style="font-size:17px;font-weight:900;">Convide e ganhe números da sorte</h3>
+        <p style="margin-top:8px;">Regra: se <strong>3 pessoas</strong> comprarem <strong>4 ou 6 números</strong> pelo seu convite, você ganha <strong>1 número</strong> para ser sorteado.</p>
+      </div>
+      <label for="input-link-convite">Link do aplicativo</label>
+      <input id="input-link-convite" type="text" readonly />
+      <button class="btn-primary" type="button" onclick="copiarConvite()">Copiar link de convite</button>
+      <button class="btn-gold" type="button" onclick="compartilharConviteWhatsApp()">Compartilhar no WhatsApp</button>
+    </section>
+
+    <!-- TELA PAGAMENTO ASAAS PIX -->
+    <section id="tela-pagamento" class="tela-app" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="icon-btn" type="button" onclick="mostrarTela('tela-inicio')">←</button>
+        <h2 style="font-size:17px;font-weight:900;color:var(--navy);">Invest Money Premiada</h2>
+        <span style="font-size:12px;font-weight:800;color:var(--royal);">Passo 2 de 2</span>
+      </div>
+      <div class="info-box" style="margin-top:12px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;">RESUMO DO PEDIDO (ASAAS PIX)</div>
+        <div id="pgto-descricao" style="font-weight:800;margin-top:4px;"></div>
+        <div id="pgto-valor" style="font-size:24px;font-weight:900;margin-top:4px;"></div>
+        <div id="pgto-status-api" style="font-size:12px;font-weight:800;margin-top:6px;color:var(--navy);">Status: PENDING</div>
+      </div>
+
+      <label for="pgto-cpf">CPF ou CNPJ (obrigatório para PIX Asaas real)</label>
+      <div style="display:flex;gap:8px;">
+        <input id="pgto-cpf" type="text" inputmode="numeric" placeholder="Somente números ou formatado" />
+        <button class="small-btn" type="button" onclick="gerarPixRealAsaas(true)">Gerar PIX</button>
+      </div>
+
+      <label for="pgto-cupom">Código de convite ou desconto (opcional)</label>
+      <div style="display:flex;gap:8px;">
+        <input id="pgto-cupom" type="text" placeholder="Ex: INVEST10" oninput="onCupomInput('pgto', this.value)" />
+        <button class="small-btn" type="button" onclick="validarCupomUI('pgto')">Aplicar</button>
+      </div>
+      <div id="status-cupom-pgto" class="cupom-status"></div>
+
+      <div style="display:flex;justify-content:center;margin:14px 0;">
+        <canvas id="qr-canvas" width="210" height="210" style="border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;"></canvas>
+      </div>
+      <div style="text-align:center;font-size:13px;font-weight:700;color:var(--royal);">
+        Expira em <span id="timer-pix">15:00</span>
+      </div>
+      <label for="pix-code-input">Chave / Código PIX Asaas</label>
+      <input id="pix-code-input" type="text" readonly />
+      <button class="btn-primary" type="button" onclick="copiarPix()">COPIAR CHAVE PIX</button>
+      <button class="btn-gold" type="button" onclick="consultarStatusPedidoSupabase()">Verificar pagamento (Supabase)</button>
+      <button class="btn-ghost" type="button" onclick="abrirComprovanteUltimoPedido()">🧾 Ver / Salvar Comprovante (PDF)</button>
+      <button class="btn-ghost" type="button" onclick="enviarComprovanteWhatsApp()">Enviar comprovante no WhatsApp</button>
+    </section>
   </div>
 
-  <!-- Modal Perfil -->
-  <div class="modal-backdrop" id="modalPerfil">
-    <div class="modal">
-      <button class="close-x" type="button" onclick="fecharModal('modalPerfil')">✕</button>
-      <h3>Editar Perfil</h3>
-      <label for="perfilNome">Nome</label>
-      <input id="perfilNome" type="text" placeholder="Seu nome" />
-      <label for="perfilCpf">CPF / CNPJ</label>
-      <input id="perfilCpf" type="text" inputmode="numeric" placeholder="CPF ou CNPJ" />
-      <label for="perfilFone">Telefone</label>
-      <input id="perfilFone" type="text" placeholder="Telefone" />
-      <button class="btn btn-primary" type="button" onclick="salvarPerfil()">Salvar perfil</button>
+  <!-- DRAWER LATERAL -->
+  <div id="overlay" class="overlay" onclick="fecharTudo()"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-head">
+      <div>
+        <div style="font-weight:900;font-size:16px;">Invest Money</div>
+        <div style="font-size:12px;opacity:.9;">Menu principal</div>
+      </div>
+      <button class="icon-btn" type="button" onclick="fecharMenu()">✕</button>
     </div>
+    <button class="drawer-item" type="button" onclick="fecharMenu();mostrarTela('tela-inicio')">🏠 Início</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();mostrarTela('tela-bilhetes')">🎟️ Bilhetes</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();mostrarTela('tela-sorteios')">🏆 Sorteios e Prêmios</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();mostrarTela('tela-aovivo')">🔴 Ao Vivo</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();mostrarTela('tela-carrinho')">🛒 Meu Carrinho</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();mostrarTela('tela-convite')">🎁 Convite</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();abrirModal('modal-perfil')">👤 Perfil</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();abrirNovoBalao()">🎈 Balões (Planos e Cadastro)</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();abrirModal('modal-parceiro');atualizarPreviaParceiro()">🤝 Parceiros (Faixa rolante)</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();abrirModal('modal-vitrine');atualizarPreviaVitrine()">🏪 Vitrine de Empresas</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();abrirModal('modal-combo')">⭐ Combo Promocional</button>
+    <button class="drawer-item" type="button" onclick="baixarAplicativo()">⬇️ Baixar aplicativo</button>
+    <button class="drawer-item" type="button" onclick="abrirSuporteWhatsApp()">💬 Suporte</button>
+    <button class="drawer-item" type="button" onclick="fecharMenu();abrirAdm()">🔐 ADM</button>
+  </aside>
+
+  <!-- MODAL COMPROVANTE DIGITAL (PDF / PRINT) -->
+  <div id="modal-comprovante" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;" class="no-print">
+      <h3 style="font-weight:900;color:var(--navy);">Comprovante Digital</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+    <div class="comprovante-paper">
+      <div style="text-align:center;">
+        <div style="font-weight:900;font-size:17px;color:var(--navy);">Invest Money Premiada</div>
+        <div style="font-size:11px;color:var(--muted);">Comprovante Oficial de Pedido</div>
+      </div>
+      <div id="comp-codigo" class="comprovante-code">IMP-000000</div>
+      <div style="margin-top:10px;line-height:1.6;">
+        <div><strong>Data/Hora:</strong> <span id="comp-datahora">-</span></div>
+        <div><strong>Descrição / Itens:</strong> <span id="comp-descricao">-</span></div>
+        <div><strong>Código / Cupom:</strong> <span id="comp-cupom">Nenhum</span></div>
+        <div><strong>Desconto Aplicado:</strong> <span id="comp-desconto">R$ 0,00</span></div>
+        <div><strong>Valor Total:</strong> <span id="comp-valor" style="font-weight:900;color:var(--navy);">R$ 0,00</span></div>
+        <div><strong>Status:</strong> <span id="comp-status">Aguardando confirmação PIX Asaas</span></div>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted);text-align:center;border-top:1px solid #cbd5e1;padding-top:8px;">
+        Guarde este código para conferência do seu pedido.
+      </div>
+    </div>
+    <button class="btn-primary no-print" type="button" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+    <button class="btn-ghost no-print" type="button" onclick="fecharModais()">Fechar</button>
   </div>
+
+  <!-- MODAL PERFIL -->
+  <div id="modal-perfil" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-weight:900;color:var(--navy);">Editar Perfil</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+    <label for="perfil-nome">Nome</label>
+    <input id="perfil-nome" type="text" placeholder="Seu nome" />
+    <label for="perfil-cpf">CPF / CNPJ</label>
+    <input id="perfil-cpf" type="text" inputmode="numeric" placeholder="Somente números ou formatado" />
+    <label for="perfil-telefone">Telefone / WhatsApp</label>
+    <input id="perfil-telefone" type="tel" placeholder="(61) 99999-9999" />
+    <label for="perfil-email">E-mail</label>
+    <input id="perfil-email" type="email" placeholder="seu@email.com" />
+    <label for="perfil-foto-input">Foto</label>
+    <input id="perfil-foto-input" type="file" accept="image/*" onchange="previewFotoPerfil(event)" />
+    <button class="btn-primary" type="button" onclick="salvarPerfil()">Salvar perfil</button>
+  </div>
+
+  <!-- MODAL 1: BALÕES -->
+  <div id="modal-balao" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-weight:900;color:var(--navy);">Balões — Planos e Cadastro</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+    <div class="info-box">
+      Planos: <strong>R$ 30,00</strong> (6 balões) • <strong>R$ 300,00</strong> (mensal, até 60 balões) • <strong>R$ 1.399,90</strong> (anual, até 1.000 balões).
+    </div>
+
+    <div class="preview-box">
+      <div class="preview-label">
+        <span>Prévia ao vivo do balão</span>
+        <span class="preview-step-tag">Etapa 1/2 • Config</span>
+      </div>
+      <div class="preview-balao-card">
+        <div class="preview-balao-mini"></div>
+        <div style="min-width:0;">
+          <div id="prev-balao-loja" style="font-weight:900;font-size:13px;color:var(--gold-light);">Sua Loja</div>
+          <div id="prev-balao-premio" style="font-size:11px;color:var(--ice);margin-top:2px;">Cashback de 10% para usar em qualquer loja cadastrada</div>
+        </div>
+      </div>
+    </div>
+
+    <input id="balao-edit-id" type="hidden" value="" />
+    <label for="balao-plano">Plano</label>
+    <select id="balao-plano" onchange="atualizarResumoBalao()">
+      <option value="avulso" data-preco="30.00" data-max="6">R$ 30,00 — 6 balões</option>
+      <option value="mensal" data-preco="300.00" data-max="60">R$ 300,00 — Mensal (até 60 balões)</option>
+      <option value="anual" data-preco="1399.90" data-max="1000">R$ 1.399,90 — Anual (até 1.000 balões)</option>
+    </select>
+    <label for="balao-premio-tipo">Tipo de prêmio do balão</label>
+    <select id="balao-premio-tipo" onchange="atualizarCamposPremioBalao()">
+      <option value="cashback">Cashback de X%</option>
+      <option value="desconto">Desconto de X%</option>
+      <option value="pix">PIX de R$ X (retire na loja)</option>
+      <option value="brinde">Brinde (retire na loja)</option>
+      <option value="vazio">Balão vazio</option>
+    </select>
+
+    <div id="wrap-campo-cashback">
+      <label for="balao-cashback-pct">Porcentagem de Cashback (%)</label>
+      <input id="balao-cashback-pct" type="number" step="0.1" min="0" value="10" placeholder="Ex: 10" oninput="atualizarPreviaBalao()" />
+    </div>
+    <div id="wrap-campo-desconto" style="display:none;">
+      <label for="balao-desconto-pct">Porcentagem de Desconto (%)</label>
+      <input id="balao-desconto-pct" type="number" step="0.1" min="0" value="15" placeholder="Ex: 15" oninput="atualizarPreviaBalao()" />
+    </div>
+    <div id="wrap-campo-pix" style="display:none;">
+      <label for="balao-pix-valor">Valor do PIX em R$</label>
+      <input id="balao-pix-valor" type="text" value="20,00" placeholder="Ex: 20,00" oninput="atualizarPreviaBalao()" />
+    </div>
+    <div id="wrap-campo-brinde" style="display:none;">
+      <label for="balao-brinde-desc">Descrição do Brinde / Prêmio</label>
+      <input id="balao-brinde-desc" type="text" value="" placeholder="Ex: Café expresso ou vale-compras" oninput="atualizarPreviaBalao()" />
+    </div>
+
+    <label for="balao-loja">Nome da loja</label>
+    <input id="balao-loja" type="text" placeholder="Ex: Loja Central" oninput="atualizarPreviaBalao()" />
+    <label for="balao-endereco">Endereço</label>
+    <input id="balao-endereco" type="text" placeholder="Quadra / Rua / Número" />
+    <label for="balao-telefone">Telefone</label>
+    <input id="balao-telefone" type="tel" placeholder="(61) 99999-9999" />
+    <div class="two-cols">
+      <div>
+        <label for="balao-qtd">Quantidade total</label>
+        <input id="balao-qtd" type="number" min="1" max="1000" value="6" oninput="atualizarResumoBalao()" />
+      </div>
+      <div>
+        <label for="balao-por-dia">Balões por dia</label>
+        <input id="balao-por-dia" type="number" min="1" max="200" value="2" oninput="atualizarResumoBalao()" />
+      </div>
+    </div>
+    <label for="balao-intervalo">Intervalo entre balões (segundos, mín. 12s)</label>
+    <input id="balao-intervalo" type="number" min="12" max="300" value="18" />
+    <div id="balao-resumo-dias" class="info-box" style="margin-top:8px;font-weight:700;">6 balões divididos em 2 por dia = 3 dias</div>
+    <button id="btn-balao-submit" class="btn-gold" type="button" onclick="cadastrarBalaoEPagar()">Cadastrar e ir para pagamento</button>
+  </div>
+
+  <!-- MODAL 2: PARCEIROS -->
+  <div id="modal-parceiro" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-weight:900;color:var(--navy);">Parceiros — Faixa Rolante</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+    <div class="info-box">Divulgue sua marca na faixa rolante principal do aplicativo.</div>
+
+    <div class="preview-box">
+      <div class="preview-label">
+        <span>Prévia ao vivo na faixa rolante</span>
+        <span class="preview-step-tag">Etapa 1/2 • Faixa</span>
+      </div>
+      <div id="prev-faixa-texto" class="preview-faixa-pill">• Parceiro: Sua Empresa</div>
+    </div>
+
+    <label for="parc-nome">Seu nome</label>
+    <input id="parc-nome" type="text" placeholder="Nome completo" />
+    <label for="parc-empresa">Nome da empresa</label>
+    <input id="parc-empresa" type="text" placeholder="Nome comercial" oninput="atualizarPreviaParceiro()" />
+    <label for="parc-fone">Telefone</label>
+    <input id="parc-fone" type="tel" placeholder="(61) 99999-9999" />
+    <label for="parc-plano">Plano</label>
+    <select id="parc-plano">
+      <option value="Plano Básico Mensal — R$ 79,90" data-preco="79.90">Plano Básico Mensal — R$ 79,90</option>
+      <option value="Plano Semestral Completo — R$ 199,90" data-preco="199.90">Plano Semestral Completo — R$ 199,90</option>
+    </select>
+    <button class="btn-primary" type="button" onclick="enviarParceiroWhatsApp()">Enviar solicitação no WhatsApp</button>
+    <button class="btn-gold" type="button" onclick="pagarParceiro()">Ir para pagamento</button>
+  </div>
+
+  <!-- MODAL 3: VITRINE DE EMPRESAS -->
+  <div id="modal-vitrine" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-weight:900;color:var(--navy);">Vitrine de Empresas</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+    <div class="info-box">Coloque a logo e o nome da sua empresa nos círculos em destaque no topo do app, com link direto para o seu site ou rede social.</div>
+
+    <div class="preview-box">
+      <div class="preview-label">
+        <span>Prévia ao vivo na vitrine</span>
+        <span class="preview-step-tag">Etapa 1/2 • Esfera</span>
+      </div>
+      <div class="preview-vitrine-center">
+        <div class="vitrine-circle">
+          <div id="prev-vitrine-inner" class="vitrine-inner">SU</div>
+          <span class="verified-badge">✓</span>
+        </div>
+        <div>
+          <div id="prev-vitrine-nome" style="font-weight:900;font-size:13px;color:var(--gold-light);">Sua Empresa</div>
+          <div style="font-size:10px;color:var(--ice);">Esfera com selo verificável no topo</div>
+        </div>
+      </div>
+    </div>
+
+    <label for="vitrine-plano">Plano da Vitrine</label>
+    <select id="vitrine-plano"></select>
+    <label for="vit-empresa">Nome da empresa</label>
+    <input id="vit-empresa" type="text" placeholder="Ex: Loja Central" oninput="atualizarPreviaVitrine()" />
+    <label for="vit-fone">Telefone</label>
+    <input id="vit-fone" type="tel" placeholder="(61) 99999-9999" />
+    <label for="vit-link">Link do site ou rede social (https://...)</label>
+    <input id="vit-link" type="url" placeholder="https://instagram.com/suaempresa" />
+    <label for="vit-logo-input">Logo / foto da empresa</label>
+    <input id="vit-logo-input" type="file" accept="image/*" onchange="previewLogoVitrineModal(event)" />
+    <button class="btn-primary" type="button" onclick="cadastrarVitrineModal('whatsapp')">Cadastrar e enviar no WhatsApp</button>
+    <button class="btn-gold" type="button" onclick="cadastrarVitrineModal('pagamento')">Cadastrar e ir para pagamento</button>
+  </div>
+
+  <!-- MODAL 4: COMBO PROMOCIONAL -->
+  <div id="modal-combo" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-weight:900;color:var(--navy);">⭐ Combo Promocional</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+    <div class="info-box">Anuncie sua marca nos <strong>3 canais juntos</strong>: Faixa rolante + Vitrine de empresas (círculos) + Balões premiados.</div>
+    <label for="combo-plano">Escolha o Combo</label>
+    <select id="combo-plano"></select>
+    <label for="combo-empresa">Nome da empresa</label>
+    <input id="combo-empresa" type="text" placeholder="Ex: Loja Central" />
+    <label for="combo-fone">Telefone</label>
+    <input id="combo-fone" type="tel" placeholder="(61) 99999-9999" />
+    <label for="combo-link">Link do site ou rede social (https://...)</label>
+    <input id="combo-link" type="url" placeholder="https://instagram.com/suaempresa" />
+    <label for="combo-logo-input">Logo / foto da empresa</label>
+    <input id="combo-logo-input" type="file" accept="image/*" onchange="previewLogoComboModal(event)" />
+    <button class="btn-gold" type="button" onclick="assinarCombo('pagamento')">Assinar Combo (Ir para pagamento)</button>
+    <button class="btn-primary" type="button" onclick="assinarCombo('whatsapp')">Falar no WhatsApp sobre o Combo</button>
+  </div>
+
+  <!-- MODAL SENHA ADM -->
+  <div id="modal-senha-adm" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-weight:900;color:var(--navy);">Acesso ADM</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+    <label for="adm-senha-input">Senha administrativa</label>
+    <input id="adm-senha-input" type="password" placeholder="Digite a senha" />
+    <button class="btn-primary" type="button" onclick="confirmarSenhaAdm()">Entrar</button>
+  </div>
+
+  <!-- MODAL ADM -->
+  <div id="modal-adm" class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-weight:900;color:var(--navy);">Área ADM</h3>
+      <button class="small-btn" type="button" onclick="fecharModais()">✕</button>
+    </div>
+
+    <label for="adm-premio-principal">Prêmio Principal</label>
+    <input id="adm-premio-principal" type="text" placeholder="Ex: R$ 10.000" />
+
+    <label for="adm-sorteio-nome">Nome do Sorteio</label>
+    <input id="adm-sorteio-nome" type="text" placeholder="Ex: Moto 0km ou Kit Investidor" />
+
+    <label for="adm-data-sorteio">Data do Sorteio (DD/MM/AAAA)</label>
+    <input id="adm-data-sorteio" type="text" placeholder="01/01/2027" />
+
+    <label for="adm-sorteio-foto">Foto do Sorteio</label>
+    <input id="adm-sorteio-foto" type="file" accept="image/*" onchange="previewFotoSorteio(event)" />
+
+    <div class="two-cols" style="margin-top:8px;">
+      <div>
+        <label for="adm-preco-1">Preço 1 número (R$)</label>
+        <input id="adm-preco-1" type="number" step="0.01" min="0.01" />
+      </div>
+      <div>
+        <label for="adm-preco-3">Preço 3 números (R$)</label>
+        <input id="adm-preco-3" type="number" step="0.01" min="0.01" />
+      </div>
+    </div>
+    <label for="adm-preco-10">Preço 10 números (R$)</label>
+    <input id="adm-preco-10" type="number" step="0.01" min="0.01" />
+
+    <button class="btn-primary" type="button" onclick="salvarConfigAdm()">Salvar Prêmios, Sorteio e Pacotes</button>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+    <div style="font-weight:900;color:var(--navy);">🎟️ Códigos de Convite e Desconto</div>
+    <div class="two-cols" style="margin-top:6px;">
+      <div>
+        <label for="cupom-codigo-input">Código</label>
+        <input id="cupom-codigo-input" type="text" placeholder="Ex: INVEST10" />
+      </div>
+      <div>
+        <label for="cupom-tipo-select">Tipo</label>
+        <select id="cupom-tipo-select">
+          <option value="desconto_pct">Desconto % (desconto_pct)</option>
+          <option value="desconto_fixo">Desconto R$ (desconto_fixo)</option>
+          <option value="convite">Convite / Bônus (convite)</option>
+        </select>
+      </div>
+    </div>
+    <div class="two-cols">
+      <div>
+        <label for="cupom-valor-input">Valor (% ou R$)</label>
+        <input id="cupom-valor-input" type="number" step="0.01" min="0.01" value="10" />
+      </div>
+      <div>
+        <label for="cupom-escopo-select">Escopo</label>
+        <select id="cupom-escopo-select">
+          <option value="todos">Todos (todos)</option>
+          <option value="numeros">Números (numeros)</option>
+          <option value="baloes">Balões (baloes)</option>
+          <option value="parceiros">Parceiros (parceiros)</option>
+          <option value="vitrine">Vitrine (vitrine)</option>
+          <option value="combo">Combo (combo)</option>
+        </select>
+      </div>
+    </div>
+    <div class="two-cols">
+      <div>
+        <label for="cupom-validade-input">Validade</label>
+        <input id="cupom-validade-input" type="date" />
+      </div>
+      <div>
+        <label for="cupom-limite-input">Limite de usos</label>
+        <input id="cupom-limite-input" type="number" min="1" value="50" />
+      </div>
+    </div>
+    <label class="canal-check" style="margin-top:8px;">
+      <input type="checkbox" id="cupom-primeiro-pedido" /> Apenas 1º pedido (apenas_primeiro_pedido)
+    </label>
+    <div class="two-cols">
+      <button class="btn-ghost" type="button" onclick="gerarCodigoAutomaticoAdm()">🎲 Gerar código</button>
+      <button class="btn-gold" type="button" onclick="criarCupomAdm()">+ Criar código</button>
+    </div>
+    <div id="adm-lista-cupons"></div>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+    <div style="font-weight:900;color:var(--navy);">🔴 Transmissão ao Vivo</div>
+    <label for="adm-live-plataforma">Plataforma</label>
+    <select id="adm-live-plataforma">
+      <option value="YouTube">YouTube</option>
+      <option value="WhatsApp">WhatsApp</option>
+      <option value="Telegram">Telegram</option>
+      <option value="Instagram">Instagram</option>
+      <option value="Facebook">Facebook</option>
+    </select>
+    <label for="adm-live-link">Link da live</label>
+    <input id="adm-live-link" type="url" placeholder="https://youtube.com/watch?v=... ou link da rede" />
+    <label for="adm-live-premio">Tipo de prêmio em jogo</label>
+    <input id="adm-live-premio" type="text" placeholder="Ex: Prêmio Principal ou Sorteio Semanal" />
+    <label for="adm-live-sorteadas">Bolinhas sorteadas (separadas por vírgula)</label>
+    <input id="adm-live-sorteadas" type="text" placeholder="Ex: 07, 14, 28, 45" />
+    <label for="adm-live-premiadas">Bolinhas premiadas (separadas por vírgula)</label>
+    <input id="adm-live-premiadas" type="text" placeholder="Ex: 14, 45" />
+    <label for="adm-live-ganhador">Ganhador do sorteio</label>
+    <input id="adm-live-ganhador" type="text" placeholder="Ex: João Silva - Bilhete 14" />
+    <button class="btn-gold" type="button" onclick="salvarAoVivoAdm()">Salvar Transmissão ao Vivo</button>
+    <button class="btn-ghost" type="button" onclick="registrarEdicaoHistoricoAdm()">📜 Registrar edição atual no Histórico</button>
+    <div id="adm-lista-historico"></div>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+    <div style="font-weight:800;color:var(--navy);">Cadastrar mensagem / parceiro na faixa</div>
+    <input id="adm-faixa-texto" type="text" placeholder="Ex: Loja Parceira — ofertas da semana" style="margin-top:6px;" />
+    <button class="btn-ghost" type="button" onclick="adicionarFaixaAdm()">Adicionar à faixa</button>
+    <div id="adm-lista-faixa"></div>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+    <div style="font-weight:800;color:var(--navy);">Vitrine de Empresas (Círculos) &amp; Selos / Cliques</div>
+    <label for="adm-vitrine-nome">Nome curto da empresa</label>
+    <input id="adm-vitrine-nome" type="text" placeholder="Ex: Loja Central" />
+    <label for="adm-vitrine-link">Link do site ou rede social (https://...)</label>
+    <input id="adm-vitrine-link" type="url" placeholder="https://instagram.com/empresa" />
+    <label for="adm-vitrine-logo">Logo / foto da empresa</label>
+    <input id="adm-vitrine-logo" type="file" accept="image/*" onchange="previewLogoVitrineAdm(event)" />
+    <label>Onde anunciar esta empresa?</label>
+    <div class="canais-grid">
+      <label class="canal-check"><input type="checkbox" id="adm-canal-faixa" /> Faixa rolante</label>
+      <label class="canal-check"><input type="checkbox" id="adm-canal-baloes" /> Balões</label>
+      <label class="canal-check"><input type="checkbox" id="adm-canal-vitrine" checked /> Vitrine de empresas</label>
+      <label class="canal-check"><input type="checkbox" id="adm-canal-todos" onchange="toggleTodosCanais('adm')" /> Todas as 3 formas</label>
+    </div>
+    <label class="canal-check" style="margin-top:6px;"><input type="checkbox" id="adm-vitrine-verificada" checked /> Loja verificada (selo ✓)</label>
+    <button class="btn-ghost" type="button" onclick="adicionarEmpresaVitrineAdm()">Adicionar empresa</button>
+    <div id="adm-lista-vitrine"></div>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+    <div style="font-weight:800;color:var(--navy);">Balões cadastrados (máx. 6 ativos na tela)</div>
+    <div id="adm-lista-baloes"></div>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+    <div style="font-weight:900;color:var(--navy);">Preços — Vitrine e Combo Promocional</div>
+    <div class="two-cols" style="margin-top:6px;">
+      <div>
+        <label for="adm-vit-mensal">Vitrine Mensal (R$)</label>
+        <input id="adm-vit-mensal" type="number" step="0.01" min="0.01" />
+      </div>
+      <div>
+        <label for="adm-vit-semestral">Vitrine Semestral (R$)</label>
+        <input id="adm-vit-semestral" type="number" step="0.01" min="0.01" />
+      </div>
+    </div>
+    <label for="adm-vit-anual">Vitrine Anual (R$)</label>
+    <input id="adm-vit-anual" type="number" step="0.01" min="0.01" />
+
+    <div class="two-cols" style="margin-top:6px;">
+      <div>
+        <label for="adm-combo-mensal">Combo Mensal (R$)</label>
+        <input id="adm-combo-mensal" type="number" step="0.01" min="0.01" />
+      </div>
+      <div>
+        <label for="adm-combo-semestral">Combo Semestral (R$)</label>
+        <input id="adm-combo-semestral" type="number" step="0.01" min="0.01" />
+      </div>
+    </div>
+    <label for="adm-combo-anual">Combo Anual (R$)</label>
+    <input id="adm-combo-anual" type="number" step="0.01" min="0.01" />
+    <button class="btn-primary" type="button" onclick="salvarPrecosVitrineComboAdm()">Salvar Preços Vitrine e Combo</button>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <div style="font-weight:900;color:var(--navy);">Painel Gerencial &amp; Movimentação</div>
+      <button class="small-btn" type="button" onclick="resetarLimiteBalaoPerfil()">Resetar limite balão</button>
+    </div>
+
+    <div class="adm-kpis">
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Faturamento total</div>
+        <div id="kpi-faturamento" class="adm-kpi-val">R$ 0,00</div>
+      </div>
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Bilhetes / Sorteios</div>
+        <div id="kpi-jogos" class="adm-kpi-val">0</div>
+      </div>
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Receita de Balões</div>
+        <div id="kpi-baloes" class="adm-kpi-val">R$ 0,00</div>
+      </div>
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Pedidos registrados</div>
+        <div id="kpi-pedidos" class="adm-kpi-val">0</div>
+      </div>
+    </div>
+
+    <div class="adm-chart-card">
+      <div class="adm-chart-title">Movimentação por categoria (R$)</div>
+      <canvas id="canvas-grafico-categorias" class="adm-canvas" width="360" height="145"></canvas>
+    </div>
+
+    <div class="adm-chart-card">
+      <div class="adm-chart-title">Histórico de vendas recentes</div>
+      <canvas id="canvas-grafico-historico" class="adm-canvas" width="360" height="145"></canvas>
+    </div>
+
+    <div class="two-cols" style="margin-top:10px;">
+      <button class="btn-gold" type="button" onclick="registrarVendaTesteAdm()">+ Venda de teste</button>
+      <button class="btn-ghost" type="button" onclick="exportarResumoAdm()">Exportar resumo</button>
+    </div>
+
+    <div style="font-weight:800;color:var(--navy);margin-top:12px;">Movimentações detalhadas</div>
+    <div id="adm-lista-vendas"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
 
   <script>
     const API_URL = "https://invest-money-api.onrender.com";
-    const FALLBACK_PIX = "00020101021226890014br.gov.bcb.pix.asaas.investmoney";
 
-    const state = {
-      sku: "numeros_10",
-      quantidade: 10,
-      valor: 59.99,
-      paymentId: null,
-      status: "PENDING",
-      perfil: JSON.parse(localStorage.getItem("im_perfil") || "{}")
+    const CONFIG = {
+      whatsapp: "5561993479723",
+      senhaAdm: "invest2026",
+      precoNumero: 7.99,
+      precoVitrine: 79.90,
+      concurso: "3100",
+      dataSorteio: "01/01/2027",
+      pixAsaas: "00020101021226890014br.gov.bcb.pix.asaas.investmoney"
     };
 
-    function abrirDrawer() {
-      document.getElementById("drawerBackdrop").classList.add("aberto");
-      document.getElementById("drawer").classList.add("aberto");
+    const STORE_KEY = "invest_money_state_v7";
+    const MAX_BALOES_TELA = 6;
+    const TEMAS_BALAO = ["tema-ouro", "tema-royal", "tema-marinho", "tema-coral", "tema-esmeralda"];
+
+    let state = {
+      qtdDireta: 10,
+      ultimosNumeros: { qtd: 10, numeros: [] },
+      cupomRascunho: "",
+      premioPrincipal: "",
+      sorteioNome: "Prêmio em destaque",
+      sorteioFoto: "",
+      dataSorteio: CONFIG.dataSorteio,
+      pacotes: { 1: 7.99, 3: 19.99, 10: 59.99 },
+      planosVitrine: { mensal: 199.90, semestral: 299.90, anual: 1799.90 },
+      planosCombo: { mensal: 499.90, semestral: 899.90, anual: 2499.90 },
+      aoVivo: {
+        plataforma: "YouTube",
+        link: "",
+        premioEmJogo: "Prêmio Principal",
+        sorteadas: "",
+        premiadas: "",
+        ganhador: "Aguardando definição"
+      },
+      historicoSorteios: [],
+      cupons: [],
+      cuponsUsadosPorPerfil: [],
+      perfil: {
+        nome: "",
+        cpfCnpj: "",
+        telefone: "",
+        email: "",
+        foto: "",
+        balaoResgatadoKey: "",
+        balaoResgatadoPremio: "",
+        pedidosConcluidos: 0
+      },
+      faixa: [],
+      vitrine: [],
+      selBilhetes: [],
+      selSorteios: [],
+      carrinho: [],
+      baloes: [],
+      vendas: [],
+      ultimoPedido: {
+        codigo: "",
+        paymentId: "",
+        status: "PENDING",
+        dataHora: "",
+        descricao: "",
+        subtotal: 0,
+        desconto: 0,
+        valor: 0,
+        cupom: "",
+        escopo: "todos",
+        pixCodigo: "",
+        encodedImage: ""
+      }
+    };
+
+    let telaAtualId = "tela-inicio";
+    let baloesAtivosDom = 0;
+    let timerInterval = null;
+    let countdownInterval = null;
+    let baloesCycleInterval = null;
+    let reservaTimerInterval = null;
+    let reservaSegundosRestantes = 0;
+    let toastTimer = null;
+    let tempVitrineModalLogo = "";
+    let tempComboModalLogo = "";
+    let tempAdmVitrineLogo = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state = {
+              ...state,
+              ...parsed,
+              dataSorteio: parsed.dataSorteio || CONFIG.dataSorteio,
+              pacotes: { ...state.pacotes, ...(parsed.pacotes || {}) },
+              planosVitrine: { ...state.planosVitrine, ...(parsed.planosVitrine || {}) },
+              planosCombo: { ...state.planosCombo, ...(parsed.planosCombo || {}) },
+              aoVivo: { ...state.aoVivo, ...(parsed.aoVivo || {}) },
+              perfil: { ...state.perfil, ...(parsed.perfil || {}) },
+              ultimosNumeros: { ...state.ultimosNumeros, ...(parsed.ultimosNumeros || {}) },
+              ultimoPedido: { ...state.ultimoPedido, ...(parsed.ultimoPedido || {}) },
+              historicoSorteios: Array.isArray(parsed.historicoSorteios) ? parsed.historicoSorteios : state.historicoSorteios,
+              cupons: Array.isArray(parsed.cupons) ? parsed.cupons : state.cupons,
+              cuponsUsadosPorPerfil: Array.isArray(parsed.cuponsUsadosPorPerfil) ? parsed.cuponsUsadosPorPerfil : state.cuponsUsadosPorPerfil,
+              vitrine: Array.isArray(parsed.vitrine) ? parsed.vitrine : state.vitrine,
+              faixa: Array.isArray(parsed.faixa) ? parsed.faixa : state.faixa,
+              baloes: Array.isArray(parsed.baloes) ? parsed.baloes : state.baloes,
+              vendas: Array.isArray(parsed.vendas) ? parsed.vendas : state.vendas,
+              carrinho: Array.isArray(parsed.carrinho) ? parsed.carrinho : state.carrinho
+            };
+          }
+        }
+      } catch (e) {}
     }
 
-    function fecharDrawer() {
-      document.getElementById("drawerBackdrop").classList.remove("aberto");
-      document.getElementById("drawer").classList.remove("aberto");
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function irParaSecao(id) {
-      fecharDrawer();
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function abrirModal(id) {
-      document.getElementById(id).classList.add("aberto");
-    }
-
-    function fecharModal(id) {
-      document.getElementById(id).classList.remove("aberto");
-    }
-
-    function preencherCamposPerfil() {
-      const p = state.perfil || {};
-      document.getElementById("checkoutNome").value = p.nome || "";
-      document.getElementById("checkoutCpf").value = p.cpfCnpj || "";
-      document.getElementById("checkoutFone").value = p.telefone || "";
-      document.getElementById("perfilNome").value = p.nome || "";
-      document.getElementById("perfilCpf").value = p.cpfCnpj || "";
-      document.getElementById("perfilFone").value = p.telefone || "";
-    }
-
-    function selecionarPacote(el) {
-      document.querySelectorAll(".pacote").forEach(b => b.classList.remove("ativo"));
-      el.classList.add("ativo");
-      state.sku = el.dataset.sku;
-      state.quantidade = Number(el.dataset.qtd || 1);
-      state.valor = Number(el.dataset.valor || 59.99);
-    }
-
-    function abrirPerfil() {
-      preencherCamposPerfil();
-      abrirModal("modalPerfil");
-    }
-
-    function salvarPerfil() {
-      state.perfil = {
-        nome: document.getElementById("perfilNome").value.trim(),
-        cpfCnpj: document.getElementById("perfilCpf").value.replace(/\D/g, ""),
-        telefone: document.getElementById("perfilFone").value.trim()
-      };
-      localStorage.setItem("im_perfil", JSON.stringify(state.perfil));
-      preencherCamposPerfil();
-      fecharModal("modalPerfil");
-      setStatus("mainStatus", "Perfil salvo localmente.", "ok");
-    }
-
-    function setStatus(id, msg, tipo) {
-      const el = document.getElementById(id);
+    function toast(msg, ok = false) {
+      const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
-      el.className = `status ${tipo}`;
+      el.className = ok ? "toast ok" : "toast";
+      el.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
 
-    async function gerarCheckoutPix() {
-      const nome = document.getElementById("checkoutNome").value.trim() || state.perfil.nome || "Cliente";
-      const cpfCnpj = document.getElementById("checkoutCpf").value.replace(/\D/g, "") || state.perfil.cpfCnpj || "";
-      const contato = document.getElementById("checkoutFone").value.trim() || state.perfil.telefone || "";
-      const cupom = document.getElementById("checkoutCupom").value.trim().toUpperCase();
+    function fmtBRL(v) {
+      return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
 
-      state.perfil = { nome, cpfCnpj, telefone: contato };
-      localStorage.setItem("im_perfil", JSON.stringify(state.perfil));
+    function apenasDigitos(v) {
+      return String(v || "").replace(/\D/g, "");
+    }
 
-      if (cpfCnpj.length !== 11 && cpfCnpj.length !== 14) {
-        setStatus("mainStatus", "Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido para gerar o PIX no Asaas.", "err");
+    function gerarCodigoPedido(prefixo = "IMP") {
+      return `${prefixo}-${Math.floor(100000 + Math.random() * 900000)}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function normalizarUrlSegura(url) {
+      const u = String(url || "").trim();
+      if (!u) return "";
+      if (/^https?:\/\//i.test(u)) return u;
+      return "https://" + u;
+    }
+
+    function obterEmbedYouTube(url) {
+      const u = String(url || "").trim();
+      if (!u) return "";
+      const m1 = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+      if (m1 && m1[1]) return `https://www.youtube.com/embed/${m1[1]}?rel=0`;
+      return "";
+    }
+
+    function parseDataSorteio(valor) {
+      const fallback = new Date(2027, 0, 1, 23, 59, 59).getTime();
+      if (!valor) return fallback;
+      const str = String(valor).trim();
+      const brMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (brMatch) {
+        const dia = Number(brMatch[1]);
+        const mes = Number(brMatch[2]);
+        const ano = Number(brMatch[3]);
+        if (mes >= 1 && mes <= 12 && dia >= 1 && dia <= 31) {
+          const isoBrt = `${ano}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}T23:59:59-03:00`;
+          const ts = Date.parse(isoBrt);
+          if (!Number.isNaN(ts)) return ts;
+        }
+        return fallback;
+      }
+      const parsed = Date.parse(str);
+      return Number.isNaN(parsed) ? fallback : parsed;
+    }
+
+    function atualizarContadorSorteio() {
+      const el = document.getElementById("countdown-sorteio");
+      if (!el) return;
+      const alvo = parseDataSorteio((state && state.dataSorteio) || CONFIG.dataSorteio);
+      const diff = alvo - Date.now();
+      if (diff <= 0) { el.textContent = "00d 00:00:00"; return; }
+      const dias = Math.floor(diff / 86400000);
+      const horas = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const segs = Math.floor((diff % 60000) / 1000);
+      el.textContent = `${String(dias).padStart(2, "0")}d ${String(horas).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(segs).padStart(2, "0")}`;
+    }
+
+    function iniciarContadorSorteio() {
+      clearInterval(countdownInterval);
+      atualizarContadorSorteio();
+      countdownInterval = setInterval(atualizarContadorSorteio, 1000);
+    }
+
+    function atualizarReservaTimerUI() {
+      const temSelecao = (state.selBilhetes.length > 0) || (state.selSorteios.length > 0);
+      const mm = String(Math.floor(reservaSegundosRestantes / 60)).padStart(2, "0");
+      const ss = String(reservaSegundosRestantes % 60).padStart(2, "0");
+      const txt = `⏳ Reserva temporária expira em ${mm}:${ss}`;
+      ["reserva-timer-bilhetes", "reserva-timer-sorteios"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (temSelecao && reservaSegundosRestantes > 0) { el.textContent = txt; el.style.display = "block"; }
+        else { el.style.display = "none"; }
+      });
+    }
+
+    function acionarReservaTemporaria() {
+      if (reservaSegundosRestantes <= 0) reservaSegundosRestantes = 10 * 60;
+      clearInterval(reservaTimerInterval);
+      atualizarReservaTimerUI();
+      reservaTimerInterval = setInterval(() => {
+        if (state.selBilhetes.length === 0 && state.selSorteios.length === 0) {
+          reservaSegundosRestantes = 0;
+          clearInterval(reservaTimerInterval);
+          atualizarReservaTimerUI();
+          return;
+        }
+        reservaSegundosRestantes--;
+        if (reservaSegundosRestantes <= 0) {
+          state.selBilhetes = [];
+          state.selSorteios = [];
+          clearInterval(reservaTimerInterval);
+          renderGrid("bilhetes");
+          renderGrid("sorteios");
+          toast("Tempo de reserva expirado. Selecione novamente.");
+        }
+        atualizarReservaTimerUI();
+      }, 1000);
+    }
+
+    function calcularValorPacote(qtd) {
+      const n = Math.max(1, Math.min(100, Number(qtd || 1)));
+      const p1 = Number(state.pacotes[1] ?? CONFIG.precoNumero);
+      const p3 = Number(state.pacotes[3] ?? 19.99);
+      const p10 = Number(state.pacotes[10] ?? 59.99);
+      if (n === 1) return p1;
+      if (n === 3) return p3;
+      if (n === 10) return p10;
+      const tens = Math.floor(n / 10);
+      const rem10 = n % 10;
+      const threes = Math.floor(rem10 / 3);
+      const ones = rem10 % 3;
+      return tens * p10 + threes * p3 + ones * p1;
+    }
+
+    function validarCupomLocal(codigoRaw, escopo, subtotal) {
+      const codigo = String(codigoRaw || "").trim().toUpperCase();
+      const sub = Math.max(0, Number(subtotal || 0));
+      if (!codigo) return { valido: false, vazio: true, motivo: "" };
+
+      const cupom = (state.cupons || []).find(c => String(c.codigo || "").toUpperCase() === codigo);
+      if (!cupom) return { valido: false, motivo: "Código não encontrado." };
+      if (!cupom.ativo) return { valido: false, motivo: "Código pausado/inativo." };
+
+      if (cupom.validade) {
+        const exp = new Date(`${cupom.validade}T23:59:59`).getTime();
+        if (!Number.isNaN(exp) && Date.now() > exp) {
+          return { valido: false, motivo: "Código expirado." };
+        }
+      }
+
+      const limite = Number(cupom.limite_usos || 1);
+      const usos = Number(cupom.usos_atuais || 0);
+      if (usos >= limite) return { valido: false, motivo: "Limite de usos atingido." };
+
+      if (cupom.escopo !== "todos" && escopo !== "todos" && cupom.escopo !== escopo) {
+        return { valido: false, motivo: `Código válido apenas para ${cupom.escopo}.` };
+      }
+
+      if (cupom.apenas_primeiro_pedido) {
+        const jaUsouPerfil = (state.cuponsUsadosPorPerfil || []).includes(codigo);
+        const jaFezPedido = Number(state.perfil?.pedidosConcluidos || 0) > 0;
+        if (jaUsouPerfil || jaFezPedido) {
+          return { valido: false, motivo: "Código válido apenas no 1º pedido." };
+        }
+      }
+
+      let desconto = 0;
+      if (cupom.tipo === "desconto_pct") {
+        desconto = Number(((sub * Number(cupom.valor || 0)) / 100).toFixed(2));
+      } else if (cupom.tipo === "desconto_fixo") {
+        desconto = Math.min(sub, Number(cupom.valor || 0));
+      } else if (cupom.tipo === "convite") {
+        desconto = Math.min(sub, Number(cupom.valor || 0));
+      }
+
+      const totalFinal = Math.max(0, Number((sub - desconto).toFixed(2)));
+      return { valido: true, cupom, codigo, desconto, totalFinal };
+    }
+
+    function onCupomInput(origem, valor) {
+      state.cupomRascunho = String(valor || "").trim().toUpperCase();
+      const outro = origem === "carrinho" ? "pgto-cupom" : "carrinho-cupom";
+      const outroEl = document.getElementById(outro);
+      if (outroEl) outroEl.value = state.cupomRascunho;
+      saveState();
+    }
+
+    function validarCupomUI(origem) {
+      const inputId = origem === "carrinho" ? "carrinho-cupom" : "pgto-cupom";
+      const statusId = origem === "carrinho" ? "status-cupom-carrinho" : "status-cupom-pgto";
+      const codigo = document.getElementById(inputId)?.value.trim().toUpperCase() || "";
+      state.cupomRascunho = codigo;
+      saveState();
+
+      const subtotal = origem === "carrinho"
+        ? (state.carrinho || []).reduce((s, i) => s + Number(i.valor || 0), 0)
+        : Number(state.ultimoPedido?.subtotal ?? state.ultimoPedido?.valor ?? 0);
+      const escopo = origem === "carrinho" ? "numeros" : (state.ultimoPedido?.escopo || "todos");
+
+      const res = validarCupomLocal(codigo, escopo, subtotal);
+      const box = document.getElementById(statusId);
+      if (!box) return;
+
+      if (!codigo) {
+        box.className = "cupom-status";
+        box.style.display = "none";
         return;
       }
 
-      const btn = document.getElementById("btnGerarPix");
-      btn.disabled = true;
-      btn.textContent = "Gerando PIX no Asaas...";
-      setStatus("mainStatus", "Conectando ao Render (se estiver dormindo, pode levar até ~50s)...", "info");
+      if (!res.valido) {
+        box.className = "cupom-status err";
+        box.textContent = `✕ ${res.motivo}`;
+        return;
+      }
+
+      box.className = "cupom-status ok";
+      box.textContent = `✓ ${res.codigo}: desconto de ${fmtBRL(res.desconto)} • Total: ${fmtBRL(res.totalFinal)}`;
+
+      if (origem === "carrinho") {
+        const btn = document.getElementById("btn-comprar-carrinho");
+        if (btn) btn.textContent = `Comprar por ${fmtBRL(res.totalFinal)} →`;
+      } else {
+        state.ultimoPedido.cupom = res.codigo;
+        state.ultimoPedido.desconto = res.desconto;
+        state.ultimoPedido.valor = res.totalFinal;
+        const vEl = document.getElementById("pgto-valor");
+        if (vEl) vEl.textContent = fmtBRL(res.totalFinal);
+        desenharQrCanvas();
+        saveState();
+      }
+      toast(`Código ${res.codigo} aplicado!`, true);
+    }
+
+    function consumirCupomLocal(codigoRaw, escopo, subtotal) {
+      const res = validarCupomLocal(codigoRaw, escopo, subtotal);
+      if (!res.valido || !res.cupom) return { codigo: "", desconto: 0, totalFinal: Number(subtotal || 0) };
+      res.cupom.usos_atuais = Number(res.cupom.usos_atuais || 0) + 1;
+      state.cuponsUsadosPorPerfil = Array.isArray(state.cuponsUsadosPorPerfil) ? state.cuponsUsadosPorPerfil : [];
+      if (!state.cuponsUsadosPorPerfil.includes(res.codigo)) state.cuponsUsadosPorPerfil.push(res.codigo);
+      return { codigo: res.codigo, desconto: res.desconto, totalFinal: res.totalFinal };
+    }
+
+    function gerarCodigoAutomaticoAdm() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let sufixo = "";
+      for (let i = 0; i < 6; i++) sufixo += chars[Math.floor(Math.random() * chars.length)];
+      const el = document.getElementById("cupom-codigo-input");
+      if (el) el.value = `INV-${sufixo}`;
+    }
+
+    function criarCupomAdm() {
+      const codigo = String(document.getElementById("cupom-codigo-input")?.value || "").trim().toUpperCase().replace(/\s+/g, "");
+      const tipo = document.getElementById("cupom-tipo-select")?.value || "desconto_pct";
+      const valor = parseFloat(document.getElementById("cupom-valor-input")?.value);
+      const escopo = document.getElementById("cupom-escopo-select")?.value || "todos";
+      const validade = document.getElementById("cupom-validade-input")?.value || "";
+      const limite_usos = Math.max(1, parseInt(document.getElementById("cupom-limite-input")?.value || "50", 10));
+      const apenas_primeiro_pedido = Boolean(document.getElementById("cupom-primeiro-pedido")?.checked);
+
+      if (!codigo) { toast("Informe ou gere um código."); return; }
+      if (Number.isNaN(valor) || valor <= 0) { toast("Informe um valor maior que zero."); return; }
+      if ((state.cupons || []).some(c => c.codigo === codigo)) { toast("Este código já existe."); return; }
+
+      state.cupons.unshift({
+        id: "cp_" + Date.now(),
+        codigo,
+        tipo,
+        valor,
+        escopo,
+        validade,
+        limite_usos,
+        usos_atuais: 0,
+        apenas_primeiro_pedido,
+        ativo: true
+      });
+      document.getElementById("cupom-codigo-input").value = "";
+      saveState();
+      renderAdmListas();
+      toast(`Código ${codigo} criado!`, true);
+    }
+
+    function alternarCupomAdm(id) {
+      const c = (state.cupons || []).find(item => item.id === id);
+      if (!c) return;
+      c.ativo = !c.ativo;
+      saveState();
+      renderAdmListas();
+    }
+
+    function excluirCupomAdm(id) {
+      state.cupons = (state.cupons || []).filter(item => item.id !== id);
+      saveState();
+      renderAdmListas();
+    }
+
+    function atualizarVisibilidadeBaloes() {
+      const layer = document.getElementById("baloes-layer");
+      if (!layer) return;
+      if (telaAtualId === "tela-inicio") {
+        layer.style.display = "block";
+      } else {
+        layer.style.display = "none";
+        layer.innerHTML = "";
+        baloesAtivosDom = 0;
+      }
+    }
+
+    function mostrarTela(id) {
+      document.querySelectorAll(".tela-app").forEach(s => { s.style.display = "none"; });
+      const alvo = document.getElementById(id);
+      if (alvo) alvo.style.display = "block";
+      telaAtualId = id;
+      atualizarVisibilidadeBaloes();
+      window.scrollTo(0, 0);
+      if (id === "tela-carrinho") {
+        const cEl = document.getElementById("carrinho-cupom");
+        if (cEl) cEl.value = state.cupomRascunho || "";
+        renderCarrinho();
+      }
+      if (id === "tela-pagamento") {
+        const pEl = document.getElementById("pgto-cupom");
+        if (pEl) pEl.value = state.cupomRascunho || "";
+        const cpfEl = document.getElementById("pgto-cpf");
+        if (cpfEl) cpfEl.value = state.perfil?.cpfCnpj || "";
+      }
+      if (id === "tela-aovivo") renderAoVivo();
+      if (id === "tela-convite") {
+        const inp = document.getElementById("input-link-convite");
+        if (inp) inp.value = window.location.href;
+      }
+    }
+
+    function abrirMenu() {
+      const ov = document.getElementById("overlay");
+      const dr = document.getElementById("drawer");
+      if (ov) ov.style.display = "block";
+      if (dr) dr.style.display = "flex";
+    }
+
+    function fecharMenu() {
+      const dr = document.getElementById("drawer");
+      if (dr) dr.style.display = "none";
+    }
+
+    function abrirModal(id) {
+      fecharModais();
+      const ov = document.getElementById("overlay");
+      const modal = document.getElementById(id);
+      if (ov) ov.style.display = "block";
+      if (modal) modal.style.display = "block";
+    }
+
+    function fecharModais() {
+      document.querySelectorAll(".modal-box").forEach(m => { m.style.display = "none"; });
+      const ov = document.getElementById("overlay");
+      if (ov) ov.style.display = "none";
+    }
+
+    function fecharTudo() { fecharMenu(); fecharModais(); }
+
+    function setQtd(n) {
+      state.qtdDireta = Math.max(1, Math.min(100, Number(n || 1)));
+      const packs = document.querySelectorAll(".pack");
+      packs.forEach(p => p.classList.remove("active"));
+      if (state.qtdDireta === 1 && packs[0]) packs[0].classList.add("active");
+      if (state.qtdDireta === 3 && packs[1]) packs[1].classList.add("active");
+      if (state.qtdDireta === 10 && packs[2]) packs[2].classList.add("active");
+      renderInicio();
+      saveState();
+    }
+
+    function alterarQtd(delta) { setQtd(state.qtdDireta + delta); }
+
+    function repetirMeusNumeros() {
+      const ult = state.ultimosNumeros || {};
+      if (Array.isArray(ult.numeros) && ult.numeros.length === 3) {
+        state.selBilhetes = ult.numeros.slice();
+        renderGrid("bilhetes");
+        acionarReservaTemporaria();
+        mostrarTela("tela-bilhetes");
+        toast(`Números ${ult.numeros.join(" - ")} recarregados!`, true);
+      } else {
+        setQtd(ult.qtd || 10);
+        toast(`Pacote de ${state.qtdDireta} números repetido!`, true);
+      }
+    }
+
+    function renderInicio() {
+      const qtdEl = document.getElementById("qtd-display");
+      if (qtdEl) qtdEl.textContent = String(state.qtdDireta);
+
+      const total = calcularValorPacote(state.qtdDireta);
+      const unit = (total / Math.max(1, state.qtdDireta)).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const totEl = document.getElementById("total-selecionado");
+      if (totEl) totEl.textContent = `Total selecionado: ${fmtBRL(total)} (R$ ${unit} cada)`;
+
+      const p1 = document.getElementById("preco-pack-1");
+      const p3 = document.getElementById("preco-pack-3");
+      const p10 = document.getElementById("preco-pack-10");
+      if (p1) p1.textContent = fmtBRL(calcularValorPacote(1));
+      if (p3) p3.textContent = fmtBRL(calcularValorPacote(3));
+      if (p10) p10.textContent = fmtBRL(calcularValorPacote(10));
+
+      const ppEl = document.getElementById("display-premio-principal");
+      if (ppEl) ppEl.textContent = (state.premioPrincipal || "").trim() || "A definir";
+
+      const snEl = document.getElementById("display-sorteio-nome");
+      if (snEl) snEl.textContent = (state.sorteioNome || "").trim() || "Prêmio em destaque";
+
+      const sdnEl = document.getElementById("sorteio-destaque-nome");
+      if (sdnEl) sdnEl.textContent = (state.sorteioNome || "").trim() || "Prêmio em destaque";
+
+      const lblData = document.getElementById("lbl-data-1");
+      if (lblData) lblData.textContent = state.dataSorteio || CONFIG.dataSorteio;
+
+      const imgs = [document.getElementById("display-sorteio-foto"), document.getElementById("sorteio-destaque-foto")];
+      imgs.forEach(img => {
+        if (!img) return;
+        if (state.sorteioFoto) { img.src = state.sorteioFoto; img.style.display = "block"; }
+        else { img.style.display = "none"; }
+      });
+
+      const track = document.getElementById("marquee-track");
+      if (track) {
+        const items = state.faixa.length ? state.faixa : ["Invest Money Premiada"];
+        const doubled = items.concat(items);
+        track.innerHTML = doubled.map(t => `<span>• ${escapeHtml(t)}</span>`).join("");
+      }
+
+      atualizarContadorSorteio();
+    }
+
+    function obterIniciais(nome) {
+      const partes = String(nome || "EM").trim().split(/\s+/);
+      if (partes.length >= 2) return (partes[0][0] + partes[1][0]).toUpperCase();
+      return String(partes[0] || "EM").slice(0, 2).toUpperCase();
+    }
+
+    function registrarCliqueVitrine(id) {
+      const emp = (state.vitrine || []).find(e => e.id === id);
+      if (emp) { emp.cliques = Number(emp.cliques || 0) + 1; saveState(); }
+    }
+
+    function renderVitrine() {
+      const wrap = document.getElementById("vitrine-track");
+      if (!wrap) return;
+      const lista = Array.isArray(state.vitrine) ? state.vitrine : [];
+      if (!lista.length) {
+        wrap.innerHTML = `<div style="font-size:11px;font-weight:700;color:var(--ice);opacity:0.8;padding:10px 4px;white-space:nowrap;">Sua empresa pode aparecer aqui — cadastre na Vitrine</div>`;
+        return;
+      }
+      wrap.innerHTML = lista.map(emp => {
+        const link = escapeHtml(normalizarUrlSegura(emp.link) || "https://www.instagram.com/");
+        const nome = escapeHtml(emp.nome || "Empresa");
+        const midia = emp.logo ? `<img src="${escapeHtml(emp.logo)}" alt="${nome}" />` : `<span>${escapeHtml(obterIniciais(emp.nome))}</span>`;
+        const selo = emp.verificada ? `<span class="verified-badge" title="Loja verificada">✓</span>` : "";
+        return `<a class="vitrine-item" href="${link}" target="_blank" rel="noopener noreferrer" title="${nome}" onclick="registrarCliqueVitrine('${escapeHtml(emp.id)}')">
+          <div class="vitrine-circle"><div class="vitrine-inner">${midia}</div>${selo}</div>
+          <div class="vitrine-nome">${nome}</div>
+        </a>`;
+      }).join("");
+    }
+
+    function rolarVitrineDireita() {
+      const wrap = document.getElementById("vitrine-track");
+      if (wrap) wrap.scrollBy({ left: 160, behavior: "smooth" });
+    }
+
+    function renderPlanosVitrineECombo() {
+      const vp = state.planosVitrine || { mensal: 199.90, semestral: 299.90, anual: 1799.90 };
+      const cp = state.planosCombo || { mensal: 499.90, semestral: 899.90, anual: 2499.90 };
+      const selVit = document.getElementById("vitrine-plano");
+      if (selVit) {
+        const atual = selVit.value || "mensal";
+        selVit.innerHTML = `
+          <option value="mensal" data-preco="${Number(vp.mensal || 199.90).toFixed(2)}">Mensal — ${fmtBRL(vp.mensal)}</option>
+          <option value="semestral" data-preco="${Number(vp.semestral || 299.90).toFixed(2)}">Semestral — ${fmtBRL(vp.semestral)}</option>
+          <option value="anual" data-preco="${Number(vp.anual || 1799.90).toFixed(2)}">Anual — ${fmtBRL(vp.anual)}</option>
+        `;
+        selVit.value = ["mensal", "semestral", "anual"].includes(atual) ? atual : "mensal";
+      }
+      const selCombo = document.getElementById("combo-plano");
+      if (selCombo) {
+        const atualC = selCombo.value || "mensal";
+        selCombo.innerHTML = `
+          <option value="mensal" data-preco="${Number(cp.mensal || 499.90).toFixed(2)}">Combo Mensal (Faixa + Vitrine + Balões) — ${fmtBRL(cp.mensal)}</option>
+          <option value="semestral" data-preco="${Number(cp.semestral || 899.90).toFixed(2)}">Combo Semestral (Faixa + Vitrine + Balões) — ${fmtBRL(cp.semestral)}</option>
+          <option value="anual" data-preco="${Number(cp.anual || 2499.90).toFixed(2)}">Combo Anual (Faixa + Vitrine + Balões) — ${fmtBRL(cp.anual)}</option>
+        `;
+        selCombo.value = ["mensal", "semestral", "anual"].includes(atualC) ? atualC : "mensal";
+      }
+    }
+
+    function renderHistoricoSorteios() {
+      const box = document.getElementById("live-historico-lista");
+      if (!box) return;
+      const lista = Array.isArray(state.historicoSorteios) ? state.historicoSorteios : [];
+      if (!lista.length) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Nenhum sorteio registrado no histórico ainda.</div>`;
+        return;
+      }
+      box.innerHTML = lista.map(h => `
+        <div class="hist-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong>${escapeHtml(h.data)} • ${escapeHtml(h.plataforma)}</strong>
+            <span style="font-size:10px;font-weight:800;color:var(--royal);">${escapeHtml(h.codigo || "AUD-000000")}</span>
+          </div>
+          <div style="margin-top:3px;"><strong>Bolinhas:</strong> ${escapeHtml(h.sorteadas || "-")}</div>
+          <div><strong>Premiadas:</strong> ${escapeHtml(h.premiadas || "-")}</div>
+          <div style="margin-top:3px;color:var(--navy);"><strong>🏆 Ganhador:</strong> ${escapeHtml(h.ganhador || "-")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderAoVivo() {
+      const live = state.aoVivo || {};
+      const badge = document.getElementById("live-badge-plataforma");
+      if (badge) badge.textContent = live.plataforma || "YouTube";
+      const premioEl = document.getElementById("live-premio-em-jogo");
+      if (premioEl) premioEl.textContent = live.premioEmJogo || state.premioPrincipal || "Prêmio Principal";
+      const ganhadorEl = document.getElementById("live-ganhador");
+      if (ganhadorEl) ganhadorEl.textContent = live.ganhador || "Aguardando definição";
+
+      const sorteadasArr = String(live.sorteadas || "").split(",").map(s => s.trim()).filter(Boolean);
+      const premiadasArr = String(live.premiadas || "").split(",").map(s => s.trim()).filter(Boolean);
+      const sBox = document.getElementById("live-bolinhas-sorteadas");
+      if (sBox) sBox.innerHTML = sorteadasArr.length ? sorteadasArr.map(n => `<span class="live-ball">${escapeHtml(n)}</span>`).join("") : `<span style="font-size:12px;color:var(--muted);">Nenhuma bolinha sorteada ainda.</span>`;
+      const pBox = document.getElementById("live-bolinhas-premiadas");
+      if (pBox) pBox.innerHTML = premiadasArr.length ? premiadasArr.map(n => `<span class="live-ball premiada">${escapeHtml(n)}</span>`).join("") : `<span style="font-size:12px;color:var(--muted);">Nenhuma bolinha premiada definida.</span>`;
+
+      renderHistoricoSorteios();
+
+      const player = document.getElementById("live-player-container");
+      if (!player) return;
+      const embedUrl = obterEmbedYouTube(live.link);
+      const safeLink = normalizarUrlSegura(live.link);
+      if (embedUrl) {
+        player.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Transmissão ao vivo"></iframe>`;
+      } else {
+        player.innerHTML = `
+          <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold-light);">CANAL: ${escapeHtml(live.plataforma || "YouTube")}</div>
+          <div style="font-size:18px;font-weight:900;margin-top:6px;">Transmissão do Sorteio ao Vivo</div>
+          <p style="font-size:12px;color:var(--ice);margin-top:6px;max-width:300px;">${safeLink ? "Abra a transmissão oficial na plataforma selecionada." : "Configure o link da live na Área ADM para exibir o player ou atalho."}</p>
+          ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" style="margin-top:12px;display:inline-block;background:linear-gradient(90deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:900;font-size:12px;padding:9px 16px;border-radius:999px;text-decoration:none;">Abrir em ${escapeHtml(live.plataforma || "Live")} ↗</a>` : ""}
+        `;
+      }
+    }
+
+    function renderGrid(tipo) {
+      const container = document.getElementById(tipo === "bilhetes" ? "grid-bilhetes" : "grid-sorteios");
+      if (!container) return;
+      const sel = tipo === "bilhetes" ? state.selBilhetes : state.selSorteios;
+      container.innerHTML = "";
+      for (let i = 1; i <= 100; i++) {
+        const num = String(i).padStart(2, "0");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "num-ball" + (sel.includes(num) ? " selected" : "");
+        btn.textContent = num;
+        btn.onclick = () => toggleNumero(tipo, num);
+        container.appendChild(btn);
+      }
+      renderBarra(tipo);
+    }
+
+    function toggleNumero(tipo, num) {
+      const arr = tipo === "bilhetes" ? state.selBilhetes : state.selSorteios;
+      const idx = arr.indexOf(num);
+      if (idx >= 0) arr.splice(idx, 1);
+      else {
+        if (arr.length >= 3) { toast("Escolha no máximo 3 números."); return; }
+        arr.push(num);
+        acionarReservaTemporaria();
+      }
+      renderGrid(tipo);
+      atualizarReservaTimerUI();
+    }
+
+    function sortearAleatorios(tipo) {
+      const escolhidos = [];
+      while (escolhidos.length < 3) {
+        const n = String(Math.floor(Math.random() * 100) + 1).padStart(2, "0");
+        if (!escolhidos.includes(n)) escolhidos.push(n);
+      }
+      if (tipo === "bilhetes") state.selBilhetes = escolhidos;
+      else state.selSorteios = escolhidos;
+      acionarReservaTemporaria();
+      renderGrid(tipo);
+    }
+
+    function limparSelecao(tipo) {
+      if (tipo === "bilhetes") state.selBilhetes = [];
+      else state.selSorteios = [];
+      renderGrid(tipo);
+      atualizarReservaTimerUI();
+    }
+
+    function renderBarra(tipo) {
+      const arr = tipo === "bilhetes" ? state.selBilhetes : state.selSorteios;
+      const slotsEl = document.getElementById(tipo === "bilhetes" ? "slots-bilhetes" : "slots-sorteios");
+      if (slotsEl) {
+        slotsEl.innerHTML = "";
+        for (let i = 0; i < 3; i++) {
+          const d = document.createElement("div");
+          d.className = "slot" + (arr[i] ? " filled" : "");
+          d.textContent = arr[i] || "?";
+          slotsEl.appendChild(d);
+        }
+      }
+      const preco = arr.length === 3 ? calcularValorPacote(3) : 0;
+      const pEl = document.getElementById(tipo === "bilhetes" ? "preco-bilhetes" : "preco-sorteios");
+      const cEl = document.getElementById(tipo === "bilhetes" ? "count-bilhetes" : "count-sorteios");
+      if (pEl) pEl.textContent = fmtBRL(preco);
+      if (cEl) cEl.textContent = `${arr.length}/3`;
+    }
+
+    function adicionarJogoCarrinho(tipo) {
+      const arr = tipo === "bilhetes" ? state.selBilhetes : state.selSorteios;
+      if (arr.length !== 3) { toast("Selecione 3 números para continuar."); return; }
+      state.ultimosNumeros = { qtd: 3, numeros: arr.slice() };
+      state.carrinho.push({ tipo: tipo === "bilhetes" ? "Bilhete" : "Sorteio", numeros: arr.slice(), valor: calcularValorPacote(3) });
+      if (tipo === "bilhetes") state.selBilhetes = [];
+      else state.selSorteios = [];
+      renderGrid(tipo);
+      atualizarReservaTimerUI();
+      atualizarBadgesCarrinho();
+      saveState();
+      toast("Adicionado ao carrinho!", true);
+      mostrarTela("tela-carrinho");
+    }
+
+    function atualizarBadgesCarrinho() {
+      const n = String(state.carrinho.length);
+      const b1 = document.getElementById("badge-cart-1");
+      const b2 = document.getElementById("badge-cart-2");
+      if (b1) b1.textContent = n;
+      if (b2) b2.textContent = n;
+    }
+
+    function renderCarrinho() {
+      const box = document.getElementById("lista-carrinho");
+      const btn = document.getElementById("btn-comprar-carrinho");
+      const statusBox = document.getElementById("status-cupom-carrinho");
+      if (!box || !btn) return;
+      if (!state.carrinho.length) {
+        box.innerHTML = `<div class="info-box">Seu carrinho está vazio.</div>`;
+        btn.textContent = "Comprar →";
+        if (statusBox) { statusBox.className = "cupom-status"; statusBox.style.display = "none"; }
+        return;
+      }
+      let total = 0;
+      box.innerHTML = state.carrinho.map((item, idx) => {
+        total += item.valor;
+        return `<div class="list-row">
+          <div><strong>${escapeHtml(item.tipo)}</strong>: ${escapeHtml(item.numeros.join(" - "))}<br /><span>${fmtBRL(item.valor)}</span></div>
+          <button class="small-btn" type="button" onclick="removerCarrinho(${idx})">🗑️</button>
+        </div>`;
+      }).join("");
+
+      const cod = (state.cupomRascunho || "").trim().toUpperCase();
+      const res = cod ? validarCupomLocal(cod, "numeros", total) : null;
+      if (res && res.valido) {
+        btn.textContent = `Comprar por ${fmtBRL(res.totalFinal)} →`;
+        if (statusBox) {
+          statusBox.className = "cupom-status ok";
+          statusBox.textContent = `✓ ${res.codigo}: desconto de ${fmtBRL(res.desconto)} • Total: ${fmtBRL(res.totalFinal)}`;
+        }
+      } else {
+        btn.textContent = `Comprar por ${fmtBRL(total)} →`;
+        if (statusBox) { statusBox.className = "cupom-status"; statusBox.style.display = "none"; }
+      }
+    }
+
+    function removerCarrinho(idx) {
+      state.carrinho.splice(idx, 1);
+      atualizarBadgesCarrinho();
+      renderCarrinho();
+      saveState();
+    }
+
+    function irPagamentoDireto() {
+      state.ultimosNumeros = { qtd: state.qtdDireta, numeros: [] };
+      abrirPagamento(`${state.qtdDireta} números da sorte`, calcularValorPacote(state.qtdDireta), "numeros");
+    }
+
+    function irPagamentoCarrinho() {
+      if (!state.carrinho.length) { toast("Carrinho vazio."); return; }
+      const total = state.carrinho.reduce((acc, i) => acc + i.valor, 0);
+      const resumo = state.carrinho.map(i => `${i.tipo} (${i.numeros.join("-")})`).join(", ");
+      abrirPagamento(`${state.carrinho.length} jogo(s): ${resumo}`, total, "numeros");
+    }
+
+    function resolverSkuParaAsaas(escopo, qtd) {
+      if (escopo === "baloes") return "balao_1";
+      if (escopo === "parceiros") return "parceiros";
+      if (escopo === "vitrine") return "vitrine";
+      if (Number(qtd) === 1) return "numeros_1";
+      if (Number(qtd) === 3) return "numeros_3";
+      return "numeros_10";
+    }
+
+    function abrirPagamento(descricao, subtotal, escopo = "todos") {
+      const codInput = (state.cupomRascunho || "").trim().toUpperCase();
+      const consumo = codInput ? consumirCupomLocal(codInput, escopo, subtotal) : { codigo: "", desconto: 0, totalFinal: Number(subtotal || 0) };
+      const codigo = gerarCodigoPedido("IMP");
+      const dataHora = new Date().toLocaleString("pt-BR");
+
+      state.ultimoPedido = {
+        codigo,
+        paymentId: "",
+        status: "PENDING",
+        dataHora,
+        descricao,
+        subtotal: Number(subtotal || 0),
+        desconto: consumo.desconto,
+        valor: consumo.totalFinal,
+        cupom: consumo.codigo,
+        escopo,
+        pixCodigo: CONFIG.pixAsaas,
+        encodedImage: ""
+      };
+      state.perfil = state.perfil || {};
+      state.perfil.pedidosConcluidos = Number(state.perfil.pedidosConcluidos || 0) + 1;
+
+      registrarMovimentacaoVenda(descricao, consumo.totalFinal);
+      saveState();
+
+      const dEl = document.getElementById("pgto-descricao");
+      const vEl = document.getElementById("pgto-valor");
+      const pxEl = document.getElementById("pix-code-input");
+      const pcEl = document.getElementById("pgto-cupom");
+      const cpfEl = document.getElementById("pgto-cpf");
+      const stEl = document.getElementById("status-cupom-pgto");
+      const stApi = document.getElementById("pgto-status-api");
+      if (dEl) dEl.textContent = descricao;
+      if (vEl) vEl.textContent = fmtBRL(consumo.totalFinal);
+      if (pxEl) pxEl.value = CONFIG.pixAsaas;
+      if (pcEl) pcEl.value = consumo.codigo || codInput;
+      if (cpfEl) cpfEl.value = state.perfil.cpfCnpj || "";
+      if (stApi) stApi.textContent = "Gerando PIX real no Asaas...";
+      if (stEl) {
+        if (consumo.codigo) {
+          stEl.className = "cupom-status ok";
+          stEl.textContent = `✓ Código ${consumo.codigo} aplicado (${fmtBRL(consumo.desconto)} de desconto).`;
+        } else {
+          stEl.className = "cupom-status";
+          stEl.style.display = "none";
+        }
+      }
+
+      desenharQrCanvas();
+      iniciarTimerPix();
+      mostrarTela("tela-pagamento");
+      gerarPixRealAsaas(false);
+    }
+
+    async function gerarPixRealAsaas(mostrarAvisoFaltaCpf) {
+      const cpfInput = document.getElementById("pgto-cpf");
+      const doc = apenasDigitos(cpfInput?.value || state.perfil?.cpfCnpj || "");
+      const stApi = document.getElementById("pgto-status-api");
+      const pxEl = document.getElementById("pix-code-input");
+
+      if (doc) {
+        state.perfil.cpfCnpj = doc;
+        saveState();
+        renderPerfil();
+      }
+
+      if (doc.length !== 11 && doc.length !== 14) {
+        if (stApi) stApi.textContent = "Informe CPF (11) ou CNPJ (14) e clique em Gerar PIX.";
+        if (mostrarAvisoFaltaCpf) toast("Informe um CPF ou CNPJ válido.");
+        return;
+      }
+
+      const pedido = state.ultimoPedido || {};
+      const sku = resolverSkuParaAsaas(pedido.escopo, state.qtdDireta);
+      const quantidade = pedido.escopo === "numeros" ? Math.max(1, Number(state.qtdDireta || 1)) : 1;
+
+      if (stApi) stApi.textContent = "Conectando ao Asaas via Render...";
 
       try {
         const resp = await fetch(`${API_URL}/api/checkout/pix`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            nome,
-            cpfCnpj,
-            contato,
-            sku: state.sku,
-            quantidade: state.quantidade,
-            valor: state.valor,
-            cupom
+            nome: state.perfil?.nome || "Cliente Invest Money",
+            cpfCnpj: doc,
+            contato: state.perfil?.telefone || "",
+            sku,
+            quantidade,
+            valor: Number(pedido.valor || 0),
+            cupom: pedido.cupom || "",
+            descricao: pedido.descricao || "Invest Money Premiada"
           })
         });
 
         const dados = await resp.json();
-        if (!resp.ok) {
-          throw new Error(dados?.erro || `Erro HTTP ${resp.status}`);
-        }
+        if (!resp.ok) throw new Error(dados?.erro || `Erro HTTP ${resp.status}`);
 
-        state.paymentId = dados.paymentId || null;
-        state.status = dados.status || "PENDING";
-        const codigoPix = dados.payload || dados.pixCopiaECola || dados.brCode || FALLBACK_PIX;
+        const codigoPix = dados.payload || dados.pixCopiaECola || dados.brCode || CONFIG.pixAsaas;
+        pedido.paymentId = dados.paymentId || "";
+        pedido.status = dados.status || "PENDING";
+        pedido.pixCodigo = codigoPix;
+        pedido.encodedImage = dados.encodedImage || "";
+        state.ultimoPedido = pedido;
+        saveState();
 
-        document.getElementById("pixCodigoInput").value = codigoPix;
-        document.getElementById("pixResumo").textContent =
-          `ID: ${state.paymentId || "N/A"} • Valor: R$ ${Number(dados.valor || state.valor).toFixed(2)} • Status: ${state.status}`;
-
-        const qrBox = document.getElementById("pixQrBox");
-        if (dados.encodedImage) {
-          qrBox.innerHTML = `<img src="data:image/png;base64,${dados.encodedImage}" alt="QR Code PIX" />`;
-        } else {
-          qrBox.innerHTML = `<span class="muted" style="margin:0;">Código PIX gerado</span>`;
-        }
-
-        setStatus("pixStatus", "PIX real gerado pelo Asaas. Pedido salvo como PENDING no Supabase.", "ok");
-        setStatus("mainStatus", `PIX gerado (${state.paymentId || "ok"}).`, "ok");
-        abrirModal("modalPix");
+        if (pxEl) pxEl.value = codigoPix;
+        if (stApi) stApi.textContent = `ID: ${pedido.paymentId || "N/A"} • Status: ${pedido.status}`;
+        desenharQrCanvas();
+        toast("PIX real gerado pelo Asaas!", true);
       } catch (err) {
-        document.getElementById("pixCodigoInput").value = FALLBACK_PIX;
-        document.getElementById("pixResumo").textContent = "Modo contingência (API não confirmou o PIX).";
-        setStatus("pixStatus", `Falha na API: ${err.message}`, "err");
-        setStatus("mainStatus", `Falha ao gerar PIX: ${err.message}`, "err");
-        abrirModal("modalPix");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Gerar PIX Asaas";
+        if (stApi) stApi.textContent = `Contingência: ${err.message}`;
+        if (mostrarAvisoFaltaCpf) toast(`Falha na API: ${err.message}`);
       }
     }
 
-    async function copiarPix() {
-      const val = document.getElementById("pixCodigoInput").value;
-      if (!val) return;
-      try {
-        await navigator.clipboard.writeText(val);
-        setStatus("pixStatus", "Código PIX copiado!", "ok");
-      } catch (_) {
-        setStatus("pixStatus", "Selecione e copie o campo manualmente.", "info");
-      }
-    }
-
-    async function consultarStatusPedido() {
-      if (!state.paymentId) {
-        setStatus("pixStatus", "Nenhum paymentId real encontrado para consultar.", "err");
+    async function consultarStatusPedidoSupabase() {
+      const paymentId = state.ultimoPedido?.paymentId;
+      const stApi = document.getElementById("pgto-status-api");
+      if (!paymentId) {
+        toast("Gere um PIX real no Asaas antes de consultar.");
         return;
       }
-      setStatus("pixStatus", "Consultando status no Supabase via Render...", "info");
+      if (stApi) stApi.textContent = "Consultando pedidos_pix no Supabase...";
       try {
-        const resp = await fetch(`${API_URL}/api/pedidos/${encodeURIComponent(state.paymentId)}`);
+        const resp = await fetch(`${API_URL}/api/pedidos/${encodeURIComponent(paymentId)}`);
         const data = await resp.json();
         if (!resp.ok) throw new Error(data?.erro || "Erro ao consultar pedido.");
-        state.status = data.status || state.status;
-        document.getElementById("pixResumo").textContent =
-          `ID: ${state.paymentId} • Valor: R$ ${Number(data.valor || state.valor).toFixed(2)} • Status: ${state.status}`;
-        setStatus("pixStatus", `Status atual em pedidos_pix: ${state.status}`, state.status === "PAID" ? "ok" : "info");
+        state.ultimoPedido.status = data.status || state.ultimoPedido.status;
+        saveState();
+        if (stApi) stApi.textContent = `ID: ${paymentId} • Status: ${state.ultimoPedido.status}`;
+        toast(`Status no Supabase: ${state.ultimoPedido.status}`, state.ultimoPedido.status === "PAID");
       } catch (err) {
-        setStatus("pixStatus", `Erro na consulta: ${err.message}`, "err");
+        if (stApi) stApi.textContent = `Erro na consulta: ${err.message}`;
+        toast(`Erro: ${err.message}`);
       }
+    }
+
+    function abrirComprovanteUltimoPedido() {
+      const p = state.ultimoPedido || {};
+      document.getElementById("comp-codigo").textContent = p.paymentId || p.codigo || gerarCodigoPedido("IMP");
+      document.getElementById("comp-datahora").textContent = p.dataHora || new Date().toLocaleString("pt-BR");
+      document.getElementById("comp-descricao").textContent = p.descricao || "-";
+      document.getElementById("comp-cupom").textContent = (p.cupom || "").trim() || "Nenhum";
+      document.getElementById("comp-desconto").textContent = fmtBRL(p.desconto || 0);
+      document.getElementById("comp-valor").textContent = fmtBRL(p.valor || 0);
+      document.getElementById("comp-status").textContent = p.status === "PAID" ? "Pago (PAID)" : "Aguardando confirmação PIX Asaas";
+      abrirModal("modal-comprovante");
+    }
+
+    function registrarMovimentacaoVenda(descricao, valor) {
+      const desc = String(descricao || "");
+      let categoria = "Direto";
+      if (/combo/i.test(desc)) categoria = "Combo";
+      else if (/bal[aã]o/i.test(desc)) categoria = "Baloes";
+      else if (/vitrine/i.test(desc)) categoria = "Vitrine";
+      else if (/parceiro/i.test(desc)) categoria = "Parceiro";
+      else if (/bilhete/i.test(desc)) categoria = "Bilhetes";
+      else if (/sorteio/i.test(desc)) categoria = "Sorteios";
+      state.vendas = Array.isArray(state.vendas) ? state.vendas : [];
+      state.vendas.unshift({ id: "v_" + Date.now(), categoria, descricao: desc, valor: Number(valor || 0), data: new Date().toLocaleDateString("pt-BR") });
+      if (state.vendas.length > 50) state.vendas.length = 50;
+    }
+
+    function desenharQrCanvas() {
+      const c = document.getElementById("qr-canvas");
+      if (!c || !c.getContext) return;
+      const ctx = c.getContext("2d");
+
+      const base64Img = state.ultimoPedido?.encodedImage;
+      if (base64Img) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 8, 8, c.width - 16, c.height - 16);
+        };
+        img.src = `data:image/png;base64,${base64Img}`;
+        return;
+      }
+
+      const pixAtual = state.ultimoPedido?.pixCodigo || CONFIG.pixAsaas;
+      const size = 25, quietZone = 2, totalCells = size + quietZone * 2;
+      const cell = Math.floor(Math.min(c.width, c.height) / totalCells);
+      const offset = Math.floor((c.width - cell * totalCells) / 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function placeFinder(row, col) {
+        for (let r = -1; r <= 7; r++) {
+          for (let cl = -1; cl <= 7; cl++) {
+            const rr = row + r, cc = col + cl;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            reserved[rr][cc] = true;
+            const inOuter = r === 0 || r === 6 || cl === 0 || cl === 6;
+            const inInner = r >= 2 && r <= 4 && cl >= 2 && cl <= 4;
+            matrix[rr][cc] = (r >= 0 && r <= 6 && cl >= 0 && cl <= 6) ? (inOuter || inInner) : false;
+          }
+        }
+      }
+
+      placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+      for (let r = -2; r <= 2; r++) {
+        for (let cl = -2; cl <= 2; cl++) {
+          reserved[18 + r][18 + cl] = true;
+          matrix[18 + r][18 + cl] = Math.abs(r) === 2 || Math.abs(cl) === 2 || (r === 0 && cl === 0);
+        }
+      }
+      for (let i = 8; i < size - 8; i++) {
+        reserved[6][i] = true; matrix[6][i] = i % 2 === 0;
+        reserved[i][6] = true; matrix[i][6] = i % 2 === 0;
+      }
+
+      const seedStr = `${pixAtual}|${state.ultimoPedido.descricao}|${Number(state.ultimoPedido.valor || 0).toFixed(2)}`;
+      let hash = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) { hash ^= seedStr.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+      for (let r = 0; r < size; r++) {
+        for (let cl = 0; cl < size; cl++) {
+          if (reserved[r][cl]) continue;
+          const mix = (hash ^ Math.imul(r + 13, 374761393) ^ Math.imul(cl + 29, 668265263)) >>> 0;
+          matrix[r][cl] = ((mix % 7) < 3) ? ((r + cl) % 2 !== 0) : ((mix >> 3) % 2 === 0);
+        }
+      }
+
+      ctx.fillStyle = "#0B2E6F";
+      for (let r = 0; r < size; r++) {
+        for (let cl = 0; cl < size; cl++) {
+          if (matrix[r][cl]) ctx.fillRect(offset + (cl + quietZone) * cell, offset + (r + quietZone) * cell, cell, cell);
+        }
+      }
+    }
+
+    function iniciarTimerPix() {
+      clearInterval(timerInterval);
+      let seg = 15 * 60;
+      const el = document.getElementById("timer-pix");
+      const tick = () => {
+        if (el) el.textContent = `${String(Math.floor(seg / 60)).padStart(2, "0")}:${String(seg % 60).padStart(2, "0")}`;
+        if (seg > 0) seg--;
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function copiarTextoSeguro(texto) {
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).catch(() => {}); } catch (e) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = texto; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    function copiarPix() {
+      const atual = document.getElementById("pix-code-input")?.value || state.ultimoPedido?.pixCodigo || CONFIG.pixAsaas;
+      copiarTextoSeguro(atual);
+      toast("Chave PIX Asaas copiada!", true);
     }
 
     function enviarComprovanteWhatsApp() {
-      const txt = encodeURIComponent(
-        `Invest Money Premiada - Comprovante PIX\nID: ${state.paymentId || "N/A"}\nPacote: ${state.sku}\nValor: R$ ${state.valor.toFixed(2)}\nStatus: ${state.status}`
-      );
-      window.open(`https://wa.me/?text=${txt}`, "_blank");
+      const cod = state.ultimoPedido.paymentId || state.ultimoPedido.codigo || "IMP";
+      const cupom = state.ultimoPedido.cupom ? ` | Código: ${state.ultimoPedido.cupom} (-${fmtBRL(state.ultimoPedido.desconto || 0)})` : "";
+      const txt = encodeURIComponent(`Olá! Pedido ${cod} — Invest Money Premiada: ${state.ultimoPedido.descricao} (${fmtBRL(state.ultimoPedido.valor)})${cupom}.`);
+      window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${txt}`, "_blank");
     }
 
-    function enviarWhatsAppSuporte() {
-      fecharDrawer();
-      const txt = encodeURIComponent("Olá! Preciso de suporte no Invest Money Premiada.");
-      window.open(`https://wa.me/?text=${txt}`, "_blank");
+    function abrirSuporteWhatsApp() {
+      const txt = encodeURIComponent("Olá, preciso de suporte no Invest Money Premiada.");
+      window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${txt}`, "_blank");
     }
 
-    preencherCamposPerfil();
+    function copiarConvite() { copiarTextoSeguro(window.location.href); toast("Link de convite copiado!", true); }
+
+    function compartilharConviteWhatsApp() {
+      const txt = encodeURIComponent(`Convide e ganhe números da sorte no Invest Money Premiada! Se 3 pessoas comprarem 4 ou 6 números, você ganha 1 número para ser sorteado: ${window.location.href}`);
+      window.open(`https://api.whatsapp.com/send?text=${txt}`, "_blank");
+    }
+
+    function previewFotoPerfil(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { state.perfil.foto = r.result; renderPerfil(); };
+      r.readAsDataURL(f);
+    }
+
+    function salvarPerfil() {
+      state.perfil.nome = document.getElementById("perfil-nome")?.value.trim() || "";
+      state.perfil.cpfCnpj = apenasDigitos(document.getElementById("perfil-cpf")?.value || "");
+      state.perfil.telefone = document.getElementById("perfil-telefone")?.value.trim() || "";
+      state.perfil.email = document.getElementById("perfil-email")?.value.trim() || "";
+      saveState(); renderPerfil(); fecharModais(); toast("Perfil salvo!", true);
+    }
+
+    function renderPerfil() {
+      const nEl = document.getElementById("perfil-nome");
+      const cpfEl = document.getElementById("perfil-cpf");
+      const telEl = document.getElementById("perfil-telefone");
+      const eEl = document.getElementById("perfil-email");
+      if (nEl) nEl.value = state.perfil.nome || "";
+      if (cpfEl) cpfEl.value = state.perfil.cpfCnpj || "";
+      if (telEl) telEl.value = state.perfil.telefone || "";
+      if (eEl) eEl.value = state.perfil.email || "";
+      const img = document.getElementById("hdr-avatar-img");
+      const fb = document.getElementById("hdr-avatar-fallback");
+      if (img && fb) {
+        if (state.perfil.foto) { img.src = state.perfil.foto; img.style.display = "block"; fb.style.display = "none"; }
+        else { img.style.display = "none"; fb.style.display = "block"; }
+      }
+    }
+
+    function atualizarPreviaBalao() {
+      const loja = document.getElementById("balao-loja")?.value.trim() || "Sua Loja";
+      const dados = montarTextoPremioBalao();
+      document.getElementById("prev-balao-loja").textContent = loja;
+      document.getElementById("prev-balao-premio").textContent = dados.premio;
+    }
+
+    function atualizarPreviaParceiro() {
+      const empresa = document.getElementById("parc-empresa")?.value.trim() || "Sua Empresa";
+      document.getElementById("prev-faixa-texto").textContent = `• Parceiro: ${empresa}`;
+    }
+
+    function atualizarPreviaVitrine() {
+      const empresa = document.getElementById("vit-empresa")?.value.trim() || "Sua Empresa";
+      document.getElementById("prev-vitrine-nome").textContent = empresa;
+      const iEl = document.getElementById("prev-vitrine-inner");
+      if (iEl) iEl.innerHTML = tempVitrineModalLogo ? `<img src="${escapeHtml(tempVitrineModalLogo)}" alt="${escapeHtml(empresa)}" />` : escapeHtml(obterIniciais(empresa));
+    }
+
+    function previewLogoVitrineModal(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { tempVitrineModalLogo = r.result; atualizarPreviaVitrine(); }; r.readAsDataURL(f); }
+    function previewLogoComboModal(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { tempComboModalLogo = r.result; }; r.readAsDataURL(f); }
+    function previewLogoVitrineAdm(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { tempAdmVitrineLogo = r.result; }; r.readAsDataURL(f); }
+
+    function toggleTodosCanais(prefix) {
+      const todos = document.getElementById(`${prefix}-canal-todos`);
+      if (!todos) return;
+      ["faixa", "baloes", "vitrine"].forEach(c => { const el = document.getElementById(`${prefix}-canal-${c}`); if (el) el.checked = todos.checked; });
+    }
+
+    function lerCanaisSelecionados(prefix) {
+      const canais = [];
+      if (document.getElementById(`${prefix}-canal-faixa`)?.checked) canais.push("faixa");
+      if (document.getElementById(`${prefix}-canal-baloes`)?.checked) canais.push("baloes");
+      if (document.getElementById(`${prefix}-canal-vitrine`)?.checked) canais.push("vitrine");
+      return canais;
+    }
+
+    function enviarParceiroWhatsApp() {
+      const nome = document.getElementById("parc-nome")?.value.trim() || "";
+      const empresa = document.getElementById("parc-empresa")?.value.trim() || "";
+      const fone = document.getElementById("parc-fone")?.value.trim() || "";
+      const plano = document.getElementById("parc-plano")?.value || "";
+      if (!empresa) { toast("Informe o nome da empresa."); return; }
+      state.faixa.push(`Parceiro: ${empresa}`);
+      saveState(); renderInicio();
+      const txt = encodeURIComponent(`Parceiro (Faixa rolante) — Nome: ${nome || "-"} | Empresa: ${empresa} | Tel: ${fone || "-"} | Plano: ${plano}`);
+      window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${txt}`, "_blank");
+      fecharModais(); toast("Solicitação enviada!", true);
+    }
+
+    function pagarParceiro() {
+      const empresa = document.getElementById("parc-empresa")?.value.trim() || "";
+      const opt = document.getElementById("parc-plano")?.selectedOptions?.[0];
+      if (!empresa) { toast("Informe o nome da empresa."); return; }
+      state.faixa.push(`Parceiro: ${empresa}`);
+      saveState(); renderInicio(); fecharModais();
+      abrirPagamento(`Parceiro Faixa (${empresa}) — ${opt?.value || "Plano"}`, Number(opt?.dataset?.preco || 79.90), "parceiros");
+    }
+
+    function cadastrarVitrineModal(acao) {
+      const empresa = document.getElementById("vit-empresa")?.value.trim() || "";
+      const fone = document.getElementById("vit-fone")?.value.trim() || "";
+      const link = document.getElementById("vit-link")?.value.trim() || "";
+      const opt = document.getElementById("vitrine-plano")?.selectedOptions?.[0];
+      const planoLabel = opt?.textContent || `Mensal — ${fmtBRL(state.planosVitrine.mensal)}`;
+      const preco = Number(opt?.dataset?.preco || state.planosVitrine.mensal || 199.90);
+      if (!empresa) { toast("Informe o nome da empresa."); return; }
+      state.vitrine.unshift({ id: "emp_" + Date.now(), nome: empresa, telefone: fone, link: normalizarUrlSegura(link), logo: tempVitrineModalLogo || "", plano: planoLabel, canais: ["vitrine"], verificada: false, cliques: 0 });
+      saveState(); renderVitrine();
+      tempVitrineModalLogo = ""; atualizarPreviaVitrine(); fecharModais();
+      if (acao === "pagamento") abrirPagamento(`Vitrine de Empresas (${empresa}) — ${planoLabel}`, preco, "vitrine");
+      else {
+        const txt = encodeURIComponent(`Vitrine de Empresas — Empresa: ${empresa} | Tel: ${fone || "-"} | Plano: ${planoLabel} | Link: ${link || "-"}`);
+        window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${txt}`, "_blank");
+        toast("Empresa adicionada à vitrine!", true);
+      }
+    }
+
+    function assinarCombo(acao) {
+      const empresa = document.getElementById("combo-empresa")?.value.trim() || "";
+      const fone = document.getElementById("combo-fone")?.value.trim() || "";
+      const link = document.getElementById("combo-link")?.value.trim() || "";
+      const opt = document.getElementById("combo-plano")?.selectedOptions?.[0];
+      const planoLabel = opt?.textContent || `Combo Mensal — ${fmtBRL(state.planosCombo.mensal)}`;
+      const preco = Number(opt?.dataset?.preco || state.planosCombo.mensal || 499.90);
+      if (!empresa) { toast("Informe o nome da empresa."); return; }
+      state.faixa.push(`Parceiro Combo: ${empresa}`);
+      state.vitrine.unshift({ id: "emp_combo_" + Date.now(), nome: empresa, telefone: fone, link: normalizarUrlSegura(link), logo: tempComboModalLogo || "", plano: planoLabel, canais: ["faixa", "vitrine", "baloes"], verificada: true, cliques: 0 });
+      saveState(); renderInicio(); renderVitrine();
+      tempComboModalLogo = ""; fecharModais();
+      if (acao === "pagamento") abrirPagamento(`Combo Promocional (${empresa}) — ${planoLabel}`, preco, "combo");
+      else {
+        const txt = encodeURIComponent(`Combo Promocional — Empresa: ${empresa} | Tel: ${fone || "-"} | Plano: ${planoLabel} | Link: ${link || "-"}`);
+        window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${txt}`, "_blank");
+        toast("Combo enviado no WhatsApp!", true);
+      }
+    }
+
+    function atualizarCamposPremioBalao() {
+      const tipo = document.getElementById("balao-premio-tipo")?.value || "cashback";
+      const map = { cashback: "wrap-campo-cashback", desconto: "wrap-campo-desconto", pix: "wrap-campo-pix", brinde: "wrap-campo-brinde" };
+      Object.keys(map).forEach(k => { const el = document.getElementById(map[k]); if (el) el.style.display = tipo === k ? "block" : "none"; });
+      atualizarPreviaBalao();
+    }
+
+    function atualizarResumoBalao() {
+      const qtd = Math.max(1, Number(document.getElementById("balao-qtd")?.value || 6));
+      const porDia = Math.max(1, Number(document.getElementById("balao-por-dia")?.value || 2));
+      const dias = Math.ceil(qtd / porDia);
+      const el = document.getElementById("balao-resumo-dias");
+      if (el) el.textContent = `${qtd} balões divididos em ${porDia} por dia = ${dias} ${dias === 1 ? "dia" : "dias"}`;
+    }
+
+    function montarTextoPremioBalao() {
+      const tipo = document.getElementById("balao-premio-tipo")?.value || "cashback";
+      const cashbackPct = document.getElementById("balao-cashback-pct")?.value.trim() || "10";
+      const descontoPct = document.getElementById("balao-desconto-pct")?.value.trim() || "15";
+      const pixValor = document.getElementById("balao-pix-valor")?.value.trim() || "20,00";
+      const brindeDesc = document.getElementById("balao-brinde-desc")?.value.trim() || "Brinde especial";
+      let premio = "Balão vazio — tente novamente";
+      if (tipo === "cashback") premio = `Cashback de ${cashbackPct}% para usar em qualquer loja cadastrada`;
+      else if (tipo === "desconto") premio = `Desconto de ${descontoPct}% na loja`;
+      else if (tipo === "pix") premio = `Parabéns, você ganhou um PIX de R$ ${pixValor}! Retire na loja`;
+      else if (tipo === "brinde") premio = `Você ganhou um brinde: ${brindeDesc}! Retire na loja`;
+      return { premioTipo: tipo, cashbackPct, descontoPct, pixValor, brindeDesc, premio };
+    }
+
+    function abrirNovoBalao() {
+      document.getElementById("balao-edit-id").value = "";
+      document.getElementById("btn-balao-submit").textContent = "Cadastrar e ir para pagamento";
+      atualizarCamposPremioBalao(); atualizarResumoBalao(); atualizarPreviaBalao();
+      abrirModal("modal-balao");
+    }
+
+    function editarBalaoAdm(id) {
+      const b = state.baloes.find(item => item.id === id);
+      if (!b) return;
+      document.getElementById("balao-edit-id").value = b.id;
+      document.getElementById("balao-premio-tipo").value = b.premioTipo || "cashback";
+      document.getElementById("balao-cashback-pct").value = b.cashbackPct || "10";
+      document.getElementById("balao-desconto-pct").value = b.descontoPct || "15";
+      document.getElementById("balao-pix-valor").value = b.pixValor || "20,00";
+      document.getElementById("balao-brinde-desc").value = b.brindeDesc || "";
+      document.getElementById("balao-loja").value = b.loja || "";
+      document.getElementById("balao-endereco").value = b.endereco || "";
+      document.getElementById("balao-telefone").value = b.telefone || "";
+      document.getElementById("balao-qtd").value = b.qtd || 6;
+      document.getElementById("balao-por-dia").value = b.porDia || 2;
+      document.getElementById("balao-intervalo").value = b.intervalo || 18;
+      document.getElementById("btn-balao-submit").textContent = "Salvar alterações do balão";
+      atualizarCamposPremioBalao(); atualizarResumoBalao(); atualizarPreviaBalao();
+      abrirModal("modal-balao");
+    }
+
+    function cadastrarBalaoEPagar() {
+      const editId = document.getElementById("balao-edit-id")?.value || "";
+      const opt = document.getElementById("balao-plano")?.selectedOptions?.[0];
+      const preco = Number(opt?.dataset?.preco || 30);
+      const max = Number(opt?.dataset?.max || 6);
+      const loja = document.getElementById("balao-loja")?.value.trim() || "Loja Parceira";
+      const endereco = document.getElementById("balao-endereco")?.value.trim() || "-";
+      const telefone = document.getElementById("balao-telefone")?.value.trim() || "-";
+      const qtd = Math.max(1, Math.min(max, Number(document.getElementById("balao-qtd")?.value || 6)));
+      const porDia = Math.max(1, Number(document.getElementById("balao-por-dia")?.value || 2));
+      const intervalo = Math.max(12, Number(document.getElementById("balao-intervalo")?.value || 18));
+      const dadosPremio = montarTextoPremioBalao();
+
+      if (editId) {
+        const idx = state.baloes.findIndex(b => b.id === editId);
+        if (idx >= 0) state.baloes[idx] = { ...state.baloes[idx], loja, endereco, telefone, qtd, porDia, intervalo, ...dadosPremio };
+        saveState(); renderAdmListas(); abrirModal("modal-adm"); toast("Balão atualizado!", true);
+        return;
+      }
+
+      state.baloes.push({ id: "b_" + Date.now(), loja, endereco, telefone, qtd, porDia, intervalo, ...dadosPremio, plano: opt?.textContent || "Plano" });
+      saveState(); fecharModais();
+      abrirPagamento(`Plano Balão (${loja} • ${qtd} balões • ${porDia}/dia)`, preco, "baloes");
+    }
+
+    function abrirAdm() { document.getElementById("adm-senha-input").value = ""; abrirModal("modal-senha-adm"); }
+
+    function confirmarSenhaAdm() {
+      if ((document.getElementById("adm-senha-input")?.value || "") !== CONFIG.senhaAdm) { toast("Senha incorreta."); return; }
+      document.getElementById("adm-premio-principal").value = state.premioPrincipal || "";
+      document.getElementById("adm-sorteio-nome").value = state.sorteioNome || "";
+      document.getElementById("adm-data-sorteio").value = state.dataSorteio || CONFIG.dataSorteio;
+      document.getElementById("adm-preco-1").value = Number(state.pacotes[1] ?? 7.99).toFixed(2);
+      document.getElementById("adm-preco-3").value = Number(state.pacotes[3] ?? 19.99).toFixed(2);
+      document.getElementById("adm-preco-10").value = Number(state.pacotes[10] ?? 59.99).toFixed(2);
+
+      const vp = state.planosVitrine || { mensal: 199.90, semestral: 299.90, anual: 1799.90 };
+      const cp = state.planosCombo || { mensal: 499.90, semestral: 899.90, anual: 2499.90 };
+      document.getElementById("adm-vit-mensal").value = Number(vp.mensal).toFixed(2);
+      document.getElementById("adm-vit-semestral").value = Number(vp.semestral).toFixed(2);
+      document.getElementById("adm-vit-anual").value = Number(vp.anual).toFixed(2);
+      document.getElementById("adm-combo-mensal").value = Number(cp.mensal).toFixed(2);
+      document.getElementById("adm-combo-semestral").value = Number(cp.semestral).toFixed(2);
+      document.getElementById("adm-combo-anual").value = Number(cp.anual).toFixed(2);
+
+      const live = state.aoVivo || {};
+      document.getElementById("adm-live-plataforma").value = live.plataforma || "YouTube";
+      document.getElementById("adm-live-link").value = live.link || "";
+      document.getElementById("adm-live-premio").value = live.premioEmJogo || "";
+      document.getElementById("adm-live-sorteadas").value = live.sorteadas || "";
+      document.getElementById("adm-live-premiadas").value = live.premiadas || "";
+      document.getElementById("adm-live-ganhador").value = live.ganhador || "";
+
+      renderAdmListas();
+      abrirModal("modal-adm");
+      setTimeout(() => { renderPainelAdm(); }, 40);
+    }
+
+    function salvarAoVivoAdm() {
+      state.aoVivo = {
+        plataforma: document.getElementById("adm-live-plataforma")?.value || "YouTube",
+        link: document.getElementById("adm-live-link")?.value.trim() || "",
+        premioEmJogo: document.getElementById("adm-live-premio")?.value.trim() || "Prêmio Principal",
+        sorteadas: document.getElementById("adm-live-sorteadas")?.value.trim() || "",
+        premiadas: document.getElementById("adm-live-premiadas")?.value.trim() || "",
+        ganhador: document.getElementById("adm-live-ganhador")?.value.trim() || "Aguardando definição"
+      };
+      saveState(); renderAoVivo(); toast("Transmissão ao Vivo salva!", true);
+    }
+
+    function registrarEdicaoHistoricoAdm() {
+      state.historicoSorteios.unshift({
+        id: "h_" + Date.now(),
+        data: new Date().toLocaleDateString("pt-BR"),
+        plataforma: document.getElementById("adm-live-plataforma")?.value || "YouTube",
+        premio: document.getElementById("adm-live-premio")?.value.trim() || "Prêmio Principal",
+        sorteadas: document.getElementById("adm-live-sorteadas")?.value.trim() || "-",
+        premiadas: document.getElementById("adm-live-premiadas")?.value.trim() || "-",
+        ganhador: document.getElementById("adm-live-ganhador")?.value.trim() || "Aguardando",
+        codigo: gerarCodigoPedido("AUD")
+      });
+      saveState(); renderHistoricoSorteios(); renderAdmListas(); toast("Edição registrada no histórico!", true);
+    }
+
+    function removerHistoricoAdm(id) { state.historicoSorteios = state.historicoSorteios.filter(h => h.id !== id); saveState(); renderHistoricoSorteios(); renderAdmListas(); }
+    function previewFotoSorteio(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.sorteioFoto = r.result; renderInicio(); }; r.readAsDataURL(f); }
+
+    function salvarConfigAdm() {
+      state.premioPrincipal = document.getElementById("adm-premio-principal")?.value.trim() || "";
+      state.sorteioNome = document.getElementById("adm-sorteio-nome")?.value.trim() || "Prêmio em destaque";
+      const dataInput = document.getElementById("adm-data-sorteio")?.value.trim() || CONFIG.dataSorteio;
+      state.dataSorteio = dataInput; CONFIG.dataSorteio = dataInput;
+      const p1 = parseFloat(document.getElementById("adm-preco-1")?.value);
+      const p3 = parseFloat(document.getElementById("adm-preco-3")?.value);
+      const p10 = parseFloat(document.getElementById("adm-preco-10")?.value);
+      if (!Number.isNaN(p1) && p1 > 0) state.pacotes[1] = p1;
+      if (!Number.isNaN(p3) && p3 > 0) state.pacotes[3] = p3;
+      if (!Number.isNaN(p10) && p10 > 0) state.pacotes[10] = p10;
+      saveState(); renderInicio(); iniciarContadorSorteio(); toast("Configurações salvas!", true);
+    }
+
+    function salvarPrecosVitrineComboAdm() {
+      const vm = parseFloat(document.getElementById("adm-vit-mensal")?.value);
+      const vs = parseFloat(document.getElementById("adm-vit-semestral")?.value);
+      const va = parseFloat(document.getElementById("adm-vit-anual")?.value);
+      const cm = parseFloat(document.getElementById("adm-combo-mensal")?.value);
+      const cs = parseFloat(document.getElementById("adm-combo-semestral")?.value);
+      const ca = parseFloat(document.getElementById("adm-combo-anual")?.value);
+      if (!Number.isNaN(vm) && vm > 0) state.planosVitrine.mensal = vm;
+      if (!Number.isNaN(vs) && vs > 0) state.planosVitrine.semestral = vs;
+      if (!Number.isNaN(va) && va > 0) state.planosVitrine.anual = va;
+      if (!Number.isNaN(cm) && cm > 0) state.planosCombo.mensal = cm;
+      if (!Number.isNaN(cs) && cs > 0) state.planosCombo.semestral = cs;
+      if (!Number.isNaN(ca) && ca > 0) state.planosCombo.anual = ca;
+      saveState(); renderPlanosVitrineECombo(); toast("Preços da Vitrine e Combo atualizados!", true);
+    }
+
+    function adicionarFaixaAdm() { const el = document.getElementById("adm-faixa-texto"); if (!el?.value.trim()) return; state.faixa.push(el.value.trim()); el.value = ""; saveState(); renderInicio(); renderAdmListas(); }
+    function removerFaixaAdm(i) { state.faixa.splice(i, 1); saveState(); renderInicio(); renderAdmListas(); }
+    function removerBalaoAdm(id) { state.baloes = state.baloes.filter(b => b.id !== id); saveState(); renderAdmListas(); }
+
+    function adicionarEmpresaVitrineAdm() {
+      const nome = document.getElementById("adm-vitrine-nome")?.value.trim() || "";
+      const link = document.getElementById("adm-vitrine-link")?.value.trim() || "";
+      const verificada = Boolean(document.getElementById("adm-vitrine-verificada")?.checked);
+      if (!nome) { toast("Informe o nome curto da empresa."); return; }
+      const canais = lerCanaisSelecionados("adm");
+      state.vitrine.unshift({ id: "emp_" + Date.now(), nome, link: normalizarUrlSegura(link), logo: tempAdmVitrineLogo || "", canais: canais.length ? canais : ["vitrine"], verificada, cliques: 0 });
+      if (canais.includes("faixa")) state.faixa.push(`Parceiro: ${nome}`);
+      document.getElementById("adm-vitrine-nome").value = "";
+      document.getElementById("adm-vitrine-link").value = "";
+      tempAdmVitrineLogo = "";
+      saveState(); renderInicio(); renderVitrine(); renderAdmListas(); toast("Empresa adicionada!", true);
+    }
+
+    function alternarVerificadaVitrineAdm(id) { const emp = state.vitrine.find(e => e.id === id); if (!emp) return; emp.verificada = !emp.verificada; saveState(); renderVitrine(); renderAdmListas(); }
+    function removerEmpresaVitrineAdm(id) { state.vitrine = state.vitrine.filter(e => e.id !== id); saveState(); renderVitrine(); renderAdmListas(); }
+
+    function renderAdmListas() {
+      const cp = document.getElementById("adm-lista-cupons");
+      if (cp) {
+        cp.innerHTML = (state.cupons || []).map(c => {
+          const valFmt = c.tipo === "desconto_pct" ? `${c.valor}%` : fmtBRL(c.valor);
+          const meta = `${c.tipo} • ${valFmt} • ${c.escopo} • usos ${c.usos_atuais || 0}/${c.limite_usos}${c.validade ? ` • até ${c.validade}` : ""}${c.apenas_primeiro_pedido ? " • 1º pedido" : ""}`;
+          return `<div class="list-row">
+            <div>
+              <strong>${escapeHtml(c.codigo)}</strong> <span style="color:${c.ativo ? "#16a34a" : "#dc2626"};font-weight:800;">${c.ativo ? "ATIVO" : "PAUSADO"}</span><br />
+              <span>${escapeHtml(meta)}</span>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="small-btn" type="button" onclick="copiarTextoSeguro('${escapeHtml(c.codigo)}');toast('Código copiado!',true)">Copiar</button>
+              <button class="small-btn" type="button" onclick="alternarCupomAdm('${escapeHtml(c.id)}')">${c.ativo ? "Pausar" : "Ativar"}</button>
+              <button class="small-btn" type="button" onclick="excluirCupomAdm('${escapeHtml(c.id)}')">✕</button>
+            </div>
+          </div>`;
+        }).join("") || `<div class="info-box">Nenhum código criado ainda.</div>`;
+      }
+
+      const fx = document.getElementById("adm-lista-faixa");
+      if (fx) fx.innerHTML = state.faixa.map((t, i) => `<div class="list-row"><span>${escapeHtml(t)}</span><button class="small-btn" type="button" onclick="removerFaixaAdm(${i})">✕</button></div>`).join("");
+
+      const vt = document.getElementById("adm-lista-vitrine");
+      if (vt) vt.innerHTML = state.vitrine.map(emp => `
+        <div class="list-row">
+          <div><strong>${escapeHtml(emp.nome)}</strong> ${emp.verificada ? "✓" : ""}<br /><span>${escapeHtml((emp.canais || ["vitrine"]).join(", "))} • <strong>${Number(emp.cliques || 0)} clique(s)</strong></span></div>
+          <div style="display:flex;gap:4px;">
+            <button class="small-btn" type="button" onclick="alternarVerificadaVitrineAdm('${escapeHtml(emp.id)}')">${emp.verificada ? "✓" : "○"}</button>
+            <button class="small-btn" type="button" onclick="removerEmpresaVitrineAdm('${escapeHtml(emp.id)}')">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      const bl = document.getElementById("adm-lista-baloes");
+      if (bl) bl.innerHTML = state.baloes.map(b => `<div class="list-row"><div><strong>${escapeHtml(b.loja)}</strong> (${b.qtd} balões • ${b.porDia || 2}/dia • ${b.intervalo}s)<br /><span>${escapeHtml(b.premio)}</span></div><div style="display:flex;gap:4px;"><button class="small-btn" type="button" onclick="editarBalaoAdm('${escapeHtml(b.id)}')">✎</button><button class="small-btn" type="button" onclick="removerBalaoAdm('${escapeHtml(b.id)}')">✕</button></div></div>`).join("");
+
+      const hs = document.getElementById("adm-lista-historico");
+      if (hs) hs.innerHTML = state.historicoSorteios.map(h => `<div class="list-row"><div><strong>${escapeHtml(h.data)}</strong> • ${escapeHtml(h.codigo || "")}<br /><span>${escapeHtml(h.ganhador || "-")}</span></div><button class="small-btn" type="button" onclick="removerHistoricoAdm('${escapeHtml(h.id)}')">✕</button></div>`).join("");
+
+      renderPainelAdm();
+    }
+
+    function resetarLimiteBalaoPerfil() { state.perfil.balaoResgatadoKey = ""; state.perfil.balaoResgatadoPremio = ""; saveState(); toast("Limite de 1 balão por perfil resetado!", true); }
+
+    function registrarVendaTesteAdm() {
+      const amostras = [
+        { categoria: "Direto", descricao: "3 números da sorte (teste)", valor: calcularValorPacote(3) },
+        { categoria: "Bilhetes", descricao: "Bilhete 05 - 19 - 73 (teste)", valor: calcularValorPacote(3) },
+        { categoria: "Sorteios", descricao: "Sorteio 14 - 48 - 99 (teste)", valor: calcularValorPacote(3) },
+        { categoria: "Baloes", descricao: "Plano Balão Avulso (teste)", valor: 30.00 }
+      ];
+      state.vendas.unshift({ id: "vt_" + Date.now(), ...amostras[Math.floor(Math.random() * amostras.length)], data: new Date().toLocaleDateString("pt-BR") });
+      saveState(); renderPainelAdm(); toast("Venda de teste registrada!", true);
+    }
+
+    function exportarResumoAdm() {
+      const vendas = state.vendas || [];
+      const total = vendas.reduce((s, v) => s + Number(v.valor || 0), 0);
+      copiarTextoSeguro(["Invest Money Premiada — Resumo ADM", `Total de pedidos: ${vendas.length}`, `Faturamento total: ${fmtBRL(total)}`, "---", ...vendas.map(v => `${v.data || "-"} | ${v.categoria} | ${v.descricao} | ${fmtBRL(v.valor)}`)].join("\n"));
+      toast("Resumo copiado!", true);
+    }
+
+    function renderPainelAdm() {
+      const vendas = state.vendas || [];
+      const total = vendas.reduce((s, v) => s + Number(v.valor || 0), 0);
+      const jogosCount = vendas.filter(v => v.categoria === "Bilhetes" || v.categoria === "Sorteios").length;
+      const baloesTotal = vendas.filter(v => v.categoria === "Baloes").reduce((s, v) => s + Number(v.valor || 0), 0);
+      document.getElementById("kpi-faturamento").textContent = fmtBRL(total);
+      document.getElementById("kpi-jogos").textContent = String(jogosCount);
+      document.getElementById("kpi-baloes").textContent = fmtBRL(baloesTotal);
+      document.getElementById("kpi-pedidos").textContent = String(vendas.length);
+      const lv = document.getElementById("adm-lista-vendas");
+      if (lv) lv.innerHTML = vendas.slice(0, 12).map(v => `<div class="list-row"><div><strong>${escapeHtml(v.categoria)}</strong> • ${escapeHtml(v.descricao)}<br /><span>${escapeHtml(v.data || "")}</span></div><strong>${fmtBRL(v.valor)}</strong></div>`).join("") || `<div class="info-box">Nenhuma movimentação registrada.</div>`;
+      desenharGraficoCategorias(vendas);
+      desenharGraficoHistorico(vendas);
+    }
+
+    function desenharGraficoCategorias(vendas) {
+      const canvas = document.getElementById("canvas-grafico-categorias");
+      if (!canvas?.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const cats = [
+        { key: "Direto", label: "Direto", color: "#0B2E6F" },
+        { key: "Bilhetes", label: "Bilhetes", color: "#1565C0" },
+        { key: "Sorteios", label: "Sorteios", color: "#FFC107" },
+        { key: "Baloes", label: "Balões", color: "#16a34a" }
+      ];
+      const valores = cats.map(c => vendas.filter(v => v.categoria === c.key).reduce((s, v) => s + Number(v.valor || 0), 0));
+      const maxVal = Math.max(100, ...valores);
+      const padTop = 18, padBottom = 26, chartH = h - padTop - padBottom, slotW = w / cats.length;
+      cats.forEach((c, idx) => {
+        const val = valores[idx], barH = Math.max(4, (val / maxVal) * chartH);
+        const x = idx * slotW + slotW * 0.2, y = padTop + (chartH - barH);
+        ctx.fillStyle = c.color; ctx.fillRect(x, y, slotW * 0.6, barH);
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 10px system-ui, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(c.label, idx * slotW + slotW / 2, h - 9);
+        ctx.fillText(String(Math.round(val)), idx * slotW + slotW / 2, y - 4);
+      });
+    }
+
+    function desenharGraficoHistorico(vendas) {
+      const canvas = document.getElementById("canvas-grafico-historico");
+      if (!canvas?.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const serie = vendas.slice(0, 8).reverse().map(v => Number(v.valor || 0));
+      if (!serie.length) return;
+      const maxVal = Math.max(50, ...serie);
+      const padX = 22, padY = 20, plotW = w - padX * 2, plotH = h - padY * 2;
+      ctx.beginPath();
+      serie.forEach((val, i) => {
+        const x = padX + (serie.length === 1 ? plotW / 2 : (i / (serie.length - 1)) * plotW);
+        const y = padY + plotH - (val / maxVal) * plotH;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = "#1565C0"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.lineTo(padX + (serie.length === 1 ? plotW / 2 : plotW), padY + plotH);
+      ctx.lineTo(padX + (serie.length === 1 ? plotW / 2 : 0), padY + plotH);
+      ctx.closePath(); ctx.fillStyle = "rgba(21,101,192,0.14)"; ctx.fill();
+      serie.forEach((val, i) => {
+        const x = padX + (serie.length === 1 ? plotW / 2 : (i / (serie.length - 1)) * plotW);
+        const y = padY + plotH - (val / maxVal) * plotH;
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFC107"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#0B2E6F"; ctx.stroke();
+      });
+    }
+
+    function baixarAplicativo() {
+      try {
+        const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "invest_money.html";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast("Download iniciado!", true);
+      } catch (e) { toast("Não foi possível iniciar o download."); }
+    }
+
+    function spawnBalao() {
+      if (telaAtualId !== "tela-inicio") return;
+      if (!state.baloes.length || baloesAtivosDom >= MAX_BALOES_TELA) return;
+      const cfg = state.baloes[Math.floor(Math.random() * state.baloes.length)];
+      const tema = TEMAS_BALAO[Math.floor(Math.random() * TEMAS_BALAO.length)];
+      const layer = document.getElementById("baloes-layer");
+      if (!layer) return;
+      const el = document.createElement("div");
+      el.className = `balao ${tema}`;
+      el.innerHTML = `<div class="balao-corpo"></div><svg class="balao-fio" viewBox="0 0 16 24" fill="none" aria-hidden="true"><path d="M8 0C3 5 13 10 8 15C3 20 11 22 8 24" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" /></svg>`;
+      el.style.left = (6 + Math.random() * 78) + "%";
+      el.style.setProperty("--dur", (8 + Math.random() * 4) + "s");
+      el.style.setProperty("--drift", ((Math.random() - 0.5) * 40) + "px");
+      el.onclick = () => {
+        el.remove();
+        baloesAtivosDom = Math.max(0, baloesAtivosDom - 1);
+        if (state.perfil.balaoResgatadoKey) { toast("Limite de 1 balão por perfil já utilizado."); return; }
+        state.perfil.balaoResgatadoKey = cfg.id || ("resgate_" + Date.now());
+        state.perfil.balaoResgatadoPremio = cfg.premio;
+        saveState();
+        toast(`${cfg.loja}: ${cfg.premio}`, true);
+      };
+      layer.appendChild(el);
+      baloesAtivosDom++;
+      setTimeout(() => { if (el.parentNode) { el.remove(); baloesAtivosDom = Math.max(0, baloesAtivosDom - 1); } }, 12500);
+    }
+
+    function iniciarCicloBaloes() {
+      clearInterval(baloesCycleInterval);
+      atualizarVisibilidadeBaloes();
+      setTimeout(spawnBalao, 1500);
+      baloesCycleInterval = setInterval(() => {
+        if (telaAtualId !== "tela-inicio") return;
+        if (Math.random() < 0.75) spawnBalao();
+      }, 5000);
+    }
+
+    function inicializarApp() {
+      try {
+        loadState();
+        CONFIG.dataSorteio = state.dataSorteio || CONFIG.dataSorteio;
+        renderInicio(); renderVitrine(); renderPlanosVitrineECombo(); renderPerfil();
+        renderGrid("bilhetes"); renderGrid("sorteios"); atualizarBadgesCarrinho();
+        renderAoVivo(); iniciarContadorSorteio(); iniciarCicloBaloes();
+      } catch (e) {}
+    }
+
+    inicializarApp();
+    document.addEventListener("DOMContentLoaded", iniciarContadorSorteio);
   </script>
 </body>
 </html>
