@@ -27,7 +27,7 @@
       justify-content: center;
       padding: 16px;
     }
-    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
+    .app { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
     .topbar {
       background: #0b2242;
       color: #fff;
@@ -47,6 +47,25 @@
       border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
       color: #fff; font-weight: 700; cursor: pointer;
     }
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.65);
+      display: none; z-index: 60;
+    }
+    .drawer-backdrop.aberto { display: block; }
+    .drawer {
+      position: fixed; top: 0; left: 0; width: 290px; max-width: 85vw; height: 100%;
+      background: #0b2242; color: #fff; padding: 20px 16px;
+      transform: translateX(-100%); transition: transform 0.2s ease;
+      display: flex; flex-direction: column; gap: 8px; z-index: 70;
+    }
+    .drawer.aberto { transform: translateX(0); }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .drawer-item {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06);
+      color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .drawer-item:hover { background: rgba(255,255,255,0.14); }
     .card {
       background: var(--card);
       border-radius: 18px;
@@ -56,15 +75,16 @@
     }
     h1, h2, h3 { margin: 0 0 8px; }
     .muted { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-    .pacotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .pacotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pacote {
-      border: 2px solid var(--border); border-radius: 14px; padding: 12px 8px;
+      border: 2px solid var(--border); border-radius: 14px; padding: 10px 6px;
       text-align: center; cursor: pointer; background: #f8fafc;
     }
     .pacote.ativo { border-color: var(--blue); background: #eff6ff; }
-    .pacote strong { display: block; font-size: 16px; }
-    .pacote span { font-size: 12px; color: var(--muted); }
-    .pacote em { display: block; font-style: normal; font-weight: 800; color: var(--blue-dark); margin-top: 4px; font-size: 14px; }
+    .pacote strong { display: block; font-size: 15px; }
+    .pacote span { font-size: 11px; color: var(--muted); }
+    .pacote em { display: block; font-style: normal; font-weight: 800; color: var(--blue-dark); margin-top: 3px; font-size: 13px; }
+    .extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; color: #334155; }
     input {
       width: 100%; padding: 11px 12px; border-radius: 11px;
@@ -80,7 +100,7 @@
     .btn-soft { background: #e2e8f0; color: #0f172a; }
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2,6,23,0.72);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80;
     }
     .modal-backdrop.aberto { display: flex; }
     .modal {
@@ -104,12 +124,31 @@
     .status.ok { display: block; background: #dcfce7; color: var(--ok); }
     .status.err { display: block; background: #fee2e2; color: var(--err); }
     .status.info { display: block; background: #e0f2fe; color: #075985; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .app, .drawer, .drawer-backdrop, .close-x, .btn { display: none !important; }
+      .modal-backdrop.aberto { position: static; background: #fff; padding: 0; }
+      .modal { box-shadow: none; max-width: 100%; }
+    }
   </style>
 </head>
 <body>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="fecharDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="brand">Invest Money <span>MENU PRINCIPAL</span></div>
+      <button class="icon-btn" type="button" onclick="fecharDrawer()">✕</button>
+    </div>
+    <button class="drawer-item" type="button" onclick="irParaSecao('secPacotes')">🎟️ Números e Pacotes</button>
+    <button class="drawer-item" type="button" onclick="irParaSecao('secExtras')">🏪 Balões, Parceiros e Vitrine</button>
+    <button class="drawer-item" type="button" onclick="fecharDrawer(); abrirPerfil();">👤 Editar Perfil / CPF</button>
+    <button class="drawer-item" type="button" onclick="fecharDrawer(); abrirModal('modalPix');">🧾 Ver / Imprimir Comprovante</button>
+    <button class="drawer-item" type="button" onclick="enviarWhatsAppSuporte()">💬 Suporte no WhatsApp</button>
+  </aside>
+
   <div class="app">
     <div class="topbar">
-      <button class="icon-btn" type="button" onclick="abrirPerfil()" title="Perfil">☰</button>
+      <button class="icon-btn" type="button" onclick="abrirDrawer()" title="Menu">☰</button>
       <div class="brand">Invest Money <span>PREMIADA</span></div>
       <div class="row">
         <span class="live">● AO VIVO</span>
@@ -117,9 +156,9 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="secPacotes">
       <h2>Garanta sua sorte agora</h2>
-      <p class="muted">Escolha um pacote e gere o PIX real via Asaas conectado ao seu backend no Render.</p>
+      <p class="muted">Escolha um pacote e gere o PIX real via Asaas conectado ao backend no Render.</p>
 
       <div class="pacotes" id="pacotes">
         <button type="button" class="pacote" data-sku="numeros_1" data-qtd="1" data-valor="7.99" onclick="selecionarPacote(this)">
@@ -131,6 +170,21 @@
         <button type="button" class="pacote ativo" data-sku="numeros_10" data-qtd="10" data-valor="59.99" onclick="selecionarPacote(this)">
           <strong>10</strong><span>Números</span><em>R$ 59,99</em>
         </button>
+      </div>
+
+      <div id="secExtras">
+        <p class="muted" style="margin-bottom:6px;">Outros planos e destaques:</p>
+        <div class="extras">
+          <button type="button" class="pacote" data-sku="balao_1" data-qtd="1" data-valor="9.99" onclick="selecionarPacote(this)">
+            <strong>Balão</strong><span>Extra</span><em>R$ 9,99</em>
+          </button>
+          <button type="button" class="pacote" data-sku="parceiros" data-qtd="1" data-valor="79.90" onclick="selecionarPacote(this)">
+            <strong>Parceiro</strong><span>Plano</span><em>R$ 79,90</em>
+          </button>
+          <button type="button" class="pacote" data-sku="vitrine" data-qtd="1" data-valor="199.90" onclick="selecionarPacote(this)">
+            <strong>Vitrine</strong><span>Destaque</span><em>R$ 199,90</em>
+          </button>
+        </div>
       </div>
 
       <label for="checkoutNome">Nome completo</label>
@@ -168,6 +222,8 @@
 
       <button class="btn btn-primary" type="button" onclick="copiarPix()">Copiar chave PIX</button>
       <button class="btn btn-gold" type="button" onclick="consultarStatusPedido()">Verificar pagamento (Supabase)</button>
+      <button class="btn btn-soft" type="button" onclick="window.print()">Ver / Salvar Comprovante (PDF)</button>
+      <button class="btn btn-soft" type="button" onclick="enviarComprovanteWhatsApp()">Enviar comprovante no WhatsApp</button>
       <div class="status" id="pixStatus"></div>
     </div>
   </div>
@@ -196,8 +252,33 @@
       quantidade: 10,
       valor: 59.99,
       paymentId: null,
+      status: "PENDING",
       perfil: JSON.parse(localStorage.getItem("im_perfil") || "{}")
     };
+
+    function abrirDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("aberto");
+      document.getElementById("drawer").classList.add("aberto");
+    }
+
+    function fecharDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("aberto");
+      document.getElementById("drawer").classList.remove("aberto");
+    }
+
+    function irParaSecao(id) {
+      fecharDrawer();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function abrirModal(id) {
+      document.getElementById(id).classList.add("aberto");
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove("aberto");
+    }
 
     function preencherCamposPerfil() {
       const p = state.perfil || {};
@@ -219,11 +300,7 @@
 
     function abrirPerfil() {
       preencherCamposPerfil();
-      document.getElementById("modalPerfil").classList.add("aberto");
-    }
-
-    function fecharModal(id) {
-      document.getElementById(id).classList.remove("aberto");
+      abrirModal("modalPerfil");
     }
 
     function salvarPerfil() {
@@ -284,11 +361,12 @@
         }
 
         state.paymentId = dados.paymentId || null;
+        state.status = dados.status || "PENDING";
         const codigoPix = dados.payload || dados.pixCopiaECola || dados.brCode || FALLBACK_PIX;
 
         document.getElementById("pixCodigoInput").value = codigoPix;
         document.getElementById("pixResumo").textContent =
-          `ID: ${state.paymentId || "N/A"} • Valor: R$ ${Number(dados.valor || state.valor).toFixed(2)} • Status: ${dados.status || "PENDING"}`;
+          `ID: ${state.paymentId || "N/A"} • Valor: R$ ${Number(dados.valor || state.valor).toFixed(2)} • Status: ${state.status}`;
 
         const qrBox = document.getElementById("pixQrBox");
         if (dados.encodedImage) {
@@ -299,13 +377,13 @@
 
         setStatus("pixStatus", "PIX real gerado pelo Asaas. Pedido salvo como PENDING no Supabase.", "ok");
         setStatus("mainStatus", `PIX gerado (${state.paymentId || "ok"}).`, "ok");
-        document.getElementById("modalPix").classList.add("aberto");
+        abrirModal("modalPix");
       } catch (err) {
         document.getElementById("pixCodigoInput").value = FALLBACK_PIX;
         document.getElementById("pixResumo").textContent = "Modo contingência (API não confirmou o PIX).";
         setStatus("pixStatus", `Falha na API: ${err.message}`, "err");
         setStatus("mainStatus", `Falha ao gerar PIX: ${err.message}`, "err");
-        document.getElementById("modalPix").classList.add("aberto");
+        abrirModal("modalPix");
       } finally {
         btn.disabled = false;
         btn.textContent = "Gerar PIX Asaas";
@@ -333,10 +411,26 @@
         const resp = await fetch(`${API_URL}/api/pedidos/${encodeURIComponent(state.paymentId)}`);
         const data = await resp.json();
         if (!resp.ok) throw new Error(data?.erro || "Erro ao consultar pedido.");
-        setStatus("pixStatus", `Status atual em pedidos_pix: ${data.status}`, data.status === "PAID" ? "ok" : "info");
+        state.status = data.status || state.status;
+        document.getElementById("pixResumo").textContent =
+          `ID: ${state.paymentId} • Valor: R$ ${Number(data.valor || state.valor).toFixed(2)} • Status: ${state.status}`;
+        setStatus("pixStatus", `Status atual em pedidos_pix: ${state.status}`, state.status === "PAID" ? "ok" : "info");
       } catch (err) {
         setStatus("pixStatus", `Erro na consulta: ${err.message}`, "err");
       }
+    }
+
+    function enviarComprovanteWhatsApp() {
+      const txt = encodeURIComponent(
+        `Invest Money Premiada - Comprovante PIX\nID: ${state.paymentId || "N/A"}\nPacote: ${state.sku}\nValor: R$ ${state.valor.toFixed(2)}\nStatus: ${state.status}`
+      );
+      window.open(`https://wa.me/?text=${txt}`, "_blank");
+    }
+
+    function enviarWhatsAppSuporte() {
+      fecharDrawer();
+      const txt = encodeURIComponent("Olá! Preciso de suporte no Invest Money Premiada.");
+      window.open(`https://wa.me/?text=${txt}`, "_blank");
     }
 
     preencherCamposPerfil();
