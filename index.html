@@ -535,6 +535,7 @@
       background: #ffffff;
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
+.promo-two-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 
     .pack.active {
       border-color: var(--gold);
@@ -1130,23 +1131,7 @@
 
         <div id="total-selecionado" style="text-align:center;font-size:13px;font-weight:700;color:var(--navy);"></div>
 
-        <div class="packs">
-          <button class="pack" type="button" onclick="setQtd(1)">
-            <div style="font-size:20px;font-weight:900;color:var(--navy);">1</div>
-            <div style="font-size:10px;color:var(--muted);">NÚMERO</div>
-            <div id="preco-pack-1" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 7,99</div>
-          </button>
-          <button class="pack" type="button" onclick="setQtd(3)">
-            <div style="font-size:20px;font-weight:900;color:var(--navy);">3</div>
-            <div style="font-size:10px;color:var(--muted);">NÚMEROS</div>
-            <div id="preco-pack-3" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 19,99</div>
-          </button>
-          <button class="pack active" type="button" onclick="setQtd(10)">
-            <div style="font-size:20px;font-weight:900;color:var(--navy);">10</div>
-            <div style="font-size:10px;color:var(--muted);">NÚMEROS</div>
-            <div id="preco-pack-10" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 59,99</div>
-          </button>
-        </div>
+       <div class="packs promo-two-cols"><button class="pack" type="button" onclick="setQtd(3)"><div style="font-size:20px;font-weight:900;color:var(--navy);">3 NÚMEROS</div><div style="font-size:10px;color:var(--muted);">PACOTE PROMOCIONAL</div><div id="preco-pack-3" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 19,99</div></button><button class="pack" type="button" onclick="setQtd(10)"><div style="font-size:20px;font-weight:900;color:var(--navy);">10 NÚMEROS</div><div style="font-size:10px;color:var(--muted);">PACOTE PROMOCIONAL</div><div id="preco-pack-10" style="font-weight:800;color:var(--royal);margin-top:4px;">R$ 59,99</div></button></div>
 
         <button class="repeat-btn" type="button" onclick="repetirMeusNumeros()">↻ Repetir meus números</button>
 
@@ -2579,6 +2564,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
       atualizarContadorSorteio();
     }
+const PRECO_UNIT_NORMAL = 7.99; const PACOTES_PROMO_FIXOS = { 3: 19.99, 10: 59.99 }; function calcularValorPacote(qtd) { const n = Number(qtd) || 1; if (Object.prototype.hasOwnProperty.call(PACOTES_PROMO_FIXOS, n)) return PACOTES_PROMO_FIXOS[n]; return Number((n * PRECO_UNIT_NORMAL).toFixed(2)); } const _alterarQtdBase = typeof alterarQtd === "function" ? alterarQtd : null; window.alterarQtd = function(delta) { const atual = Number(state.qtdDireta) || 1; const prox = Math.max(1, Math.min(10, atual + Number(delta || 0))); if (typeof setQtd === "function") setQtd(prox); else { state.qtdDireta = prox; renderInicio(); } }; const _renderInicioBase = typeof renderInicio === "function" ? renderInicio : null; window.renderInicio = function() { if (_renderInicioBase) _renderInicioBase(); const qtd = Math.max(1, Math.min(10, Number(state.qtdDireta) || 1)); const qtdEl = document.getElementById("qtd-display"); if (qtdEl) qtdEl.textContent = String(qtd); const total = calcularValorPacote(qtd); const avulso = Number((qtd * PRECO_UNIT_NORMAL).toFixed(2)); const economia = Number((avulso - total).toFixed(2)); const totEl = document.getElementById("total-selecionado"); if (totEl) { totEl.textContent = economia > 0 ? `Total selecionado: ${fmtBRL(total)} (economia de ${fmtBRL(economia)} vs. avulso)` : `Total selecionado: ${fmtBRL(total)} (${fmtBRL(PRECO_UNIT_NORMAL)}/unidade)`; } const p3 = document.getElementById("preco-pack-3"); const p10 = document.getElementById("preco-pack-10"); if (p3) p3.textContent = fmtBRL(PACOTES_PROMO_FIXOS[3]); if (p10) p10.textContent = fmtBRL(PACOTES_PROMO_FIXOS[10]); document.querySelectorAll(".packs .pack").forEach((btn) => { const oc = btn.getAttribute("onclick") || ""; const is3 = qtd === 3 && oc.includes("setQtd(3)"); const is10 = qtd === 10 && oc.includes("setQtd(10)"); btn.classList.toggle("active", is3 || is10); }); };
 
     function obterIniciais(nome) {
       const partes = String(nome || "EM").trim().split(/\s+/);
