@@ -1793,54 +1793,64 @@
     <div style="font-weight:800;color:var(--navy);margin-top:12px;">Movimentações detalhadas</div>
     <div id="adm-lista-vendas"></div>
 
-<!-- SEÇÃO 1: AUDITORIA E APURAÇÃO -->
-<div id="adm-auditoria-apuracao" style="margin-top:16px;padding:12px;border:1px solid #d7e0ea;border-radius:10px;background:#f8fafc;">
-  <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Auditoria e Apuração de Sorteio</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-    <button type="button" onclick="carregarParticipantesPagos()">Carregar Pagos</button>
-    <button type="button" onclick="exportarAuditoriaCSV()">Exportar CSV</button>
+<style>
+  .adm-box-pro{margin-top:16px;padding:12px;border:1px solid #d7e0ea;border-radius:12px;background:#f8fafc}
+  .adm-box-title{font-weight:800;color:var(--navy);margin-bottom:8px;font-size:14px}
+  .adm-grid-gap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .adm-input-pro,.adm-select-pro{width:100%;margin-bottom:6px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-size:13px;background:#fff}
+  .adm-btn-primary{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+  .adm-btn-gold{background:#eab308;color:#0f172a;border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+  .adm-btn-soft{background:#e2e8f0;color:#0f172a;border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+  .adm-list-pro{font-size:13px;max-height:150px;overflow-y:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px}
+  .adm-lgpd-note{font-size:11px;color:#475569;margin-bottom:8px}
+</style>
+
+<div id="adm-auditoria-apuracao" class="adm-box-pro">
+  <div class="adm-box-title">Auditoria e Apuração de Sorteio</div>
+  <div class="adm-lgpd-note">Exibição pública/exportação mascarada (LGPD): sem CPF/CNPJ ou e-mail.</div>
+  <div class="adm-grid-gap">
+    <button type="button" class="adm-btn-primary" onclick="carregarParticipantesPagos()">Carregar Pagos</button>
+    <button type="button" class="adm-btn-soft" onclick="exportarAuditoriaCSV()">Exportar CSV</button>
   </div>
-  <div id="adm-auditoria-lista" style="font-size:13px;max-height:150px;overflow-y:auto;margin-bottom:10px;"></div>
-  <input id="adm-bolas-sorteadas" type="text" placeholder="Bolas sorteadas (ex.: 05, 12, 23, 34)" style="width:100%;margin-bottom:8px;padding:8px;box-sizing:border-box;">
-  <button type="button" onclick="apurarGanhadoresAgora()">Apurar Ganhadores</button>
-  <pre id="adm-resultado-apuracao" style="font-size:12px;background:#eef2f7;padding:8px;border-radius:6px;overflow-x:auto;margin-top:8px;"></pre>
+  <div id="adm-auditoria-lista" class="adm-list-pro" style="margin-bottom:10px;"></div>
+  <input id="adm-bolas-sorteadas" class="adm-input-pro" type="text" placeholder="Bolas sorteadas (ex.: 05, 12, 23, 34)">
+  <button type="button" class="adm-btn-gold" onclick="apurarGanhadoresAgora()">Apurar Ganhadores</button>
+  <div id="adm-resultado-apuracao" class="adm-list-pro" style="margin-top:8px;white-space:pre-wrap;">Aguardando apuração.</div>
 </div>
 
-<!-- SEÇÃO 2: COLABORADORES / AFILIADOS -->
-<div id="adm-colaboradores" style="margin-top:16px;padding:12px;border:1px solid #d7e0ea;border-radius:10px;background:#f8fafc;">
-  <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Colaboradores e Afiliados</div>
-  <input id="colab-nome" type="text" placeholder="Nome completo" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="colab-endereco" type="text" placeholder="Endereço" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="colab-telefone" type="text" placeholder="Telefone / WhatsApp" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="colab-codigo" type="text" placeholder="Código de divulgação (ex.: JOAO10)" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="colab-regras" type="text" placeholder="Regras" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="colab-metas" type="text" placeholder="Metas" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="colab-comissao" type="number" step="0.1" placeholder="Comissão (%)" style="width:100%;margin-bottom:8px;padding:8px;box-sizing:border-box;">
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-    <button type="button" onclick="salvarColaborador()">Salvar Colaborador</button>
-    <button type="button" onclick="listarColaboradores()">Atualizar Lista</button>
+<div id="adm-colaboradores" class="adm-box-pro">
+  <div class="adm-box-title">Colaboradores e Afiliados</div>
+  <input id="colab-nome" class="adm-input-pro" type="text" placeholder="Nome completo">
+  <input id="colab-endereco" class="adm-input-pro" type="text" placeholder="Endereço">
+  <input id="colab-telefone" class="adm-input-pro" type="text" placeholder="Telefone / WhatsApp (uso interno)">
+  <input id="colab-codigo" class="adm-input-pro" type="text" placeholder="Código de divulgação (ex.: JOAO10)">
+  <input id="colab-regras" class="adm-input-pro" type="text" placeholder="Regras">
+  <input id="colab-metas" class="adm-input-pro" type="text" placeholder="Metas">
+  <input id="colab-comissao" class="adm-input-pro" type="number" step="0.1" placeholder="Comissão (%)">
+  <div class="adm-grid-gap">
+    <button type="button" class="adm-btn-primary" onclick="salvarColaborador()">Salvar Colaborador</button>
+    <button type="button" class="adm-btn-soft" onclick="listarColaboradores()">Atualizar Lista</button>
   </div>
-  <div id="adm-lista-colaboradores" style="font-size:13px;max-height:140px;overflow-y:auto;"></div>
+  <div id="adm-lista-colaboradores" class="adm-list-pro"></div>
 </div>
 
-<!-- SEÇÃO 3: ALUGAR / CRIAR NOVA RIFA (SAAS) -->
-<div id="adm-alugar-rifa" style="margin-top:16px;padding:12px;border:1px solid #d7e0ea;border-radius:10px;background:#f8fafc;">
-  <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Alugar / Criar Nova Rifa</div>
-  <input id="aluguel-slug" type="text" placeholder="Slug do link (ex.: rifa-do-carlos)" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="aluguel-titulo" type="text" placeholder="Título da campanha" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="aluguel-premio" type="text" placeholder="Prêmio" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <select id="aluguel-modelo" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+<div id="adm-alugar-rifa" class="adm-box-pro">
+  <div class="adm-box-title">Alugar / Criar Nova Rifa</div>
+  <input id="aluguel-slug" class="adm-input-pro" type="text" placeholder="Slug do link (ex.: rifa-do-carlos)">
+  <input id="aluguel-titulo" class="adm-input-pro" type="text" placeholder="Título da campanha">
+  <input id="aluguel-premio" class="adm-input-pro" type="text" placeholder="Prêmio">
+  <select id="aluguel-modelo" class="adm-select-pro">
     <option value="AVULSA">Avulsa (taxa fixa)</option>
     <option value="MENSAL">Mensal (assinatura)</option>
   </select>
-  <input id="aluguel-valor" type="number" step="0.01" placeholder="Valor contratado (R$)" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="aluguel-dono" type="text" placeholder="Nome do responsável" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
-  <input id="aluguel-whats" type="text" placeholder="WhatsApp do responsável" style="width:100%;margin-bottom:8px;padding:8px;box-sizing:border-box;">
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-    <button type="button" onclick="criarRifaAlugada()">Criar Rifa</button>
-    <button type="button" onclick="listarRifasAlugadas()">Atualizar Campanhas</button>
+  <input id="aluguel-valor" class="adm-input-pro" type="number" step="0.01" placeholder="Valor contratado (R$)">
+  <input id="aluguel-dono" class="adm-input-pro" type="text" placeholder="Nome do responsável">
+  <input id="aluguel-whats" class="adm-input-pro" type="text" placeholder="WhatsApp do responsável">
+  <div class="adm-grid-gap">
+    <button type="button" class="adm-btn-gold" onclick="criarRifaAlugada()">Criar Rifa</button>
+    <button type="button" class="adm-btn-soft" onclick="listarRifasAlugadas()">Atualizar Campanhas</button>
   </div>
-  <div id="adm-lista-rifas" style="font-size:13px;max-height:140px;overflow-y:auto;"></div>
+  <div id="adm-lista-rifas" class="adm-list-pro"></div>
 </div>
   </div>
 
@@ -2532,7 +2542,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const total = calcularValorPacote(state.qtdDireta);
       const unit = (total / Math.max(1, state.qtdDireta)).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const totEl = document.getElementById("total-selecionado");
-      if (totEl) totEl.textContent = `Total selecionado: ${fmtBRL(total)} (R$ ${unit} cada)`;
+     if (totEl) totEl.textContent = `Total selecionado: ${fmtBRL(total)} (valor promocional do pacote)`;
 
       const p1 = document.getElementById("preco-pack-1");
       const p3 = document.getElementById("preco-pack-3");
@@ -3512,6 +3522,51 @@ window.addEventListener("DOMContentLoaded", () => {
 
     inicializarApp();
     document.addEventListener("DOMContentLoaded", iniciarContadorSorteio);
+function escHtml(v) {
+  return String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const _apurarOriginal = typeof apurarGanhadoresAgora === "function" ? apurarGanhadoresAgora : null;
+if (_apurarOriginal) {
+  window.apurarGanhadoresAgora = async function apurarGanhadoresFormatado() {
+    await _apurarOriginal();
+    const alvo = document.getElementById("adm-resultado-apuracao");
+    if (!alvo) return;
+    try {
+      const parsed = JSON.parse(alvo.textContent || "{}");
+      if (parsed && typeof parsed === "object") {
+        const ganhadores = Array.isArray(parsed.ganhadores) ? parsed.ganhadores : [];
+        const resumo = ganhadores.length
+          ? ganhadores.map((g) => `• ${escHtml(mascararNomePublico(g.nome || g.participante))} (${escHtml(mascararContato(g.contato || g.telefone))})`).join("\n")
+          : "Nenhum ganhador encontrado para as bolas informadas.";
+        alvo.textContent = `Status: ${parsed.ok === false ? "Erro" : "OK"}\n${resumo}`;
+      }
+    } catch (_) {}
+  };
+}
+
+document.addEventListener("click", (ev) => {
+  const gatilho = ev.target.closest('[onclick*="modal-adm"], [data-modal="modal-adm"], #btn-abrir-adm');
+  if (gatilho) {
+    setTimeout(() => {
+      if (typeof listarColaboradores === "function") listarColaboradores();
+      if (typeof listarRifasAlugadas === "function") listarRifasAlugadas();
+    }, 250);
+  }
+});
+
+window.investMoneyCheckoutHook = async function investMoneyCheckoutHook(numeros = [], valorTotal = 0, perfil = {}) {
+  return registrarParticipacaoPendente({
+    numeros,
+    valor: Number(valorTotal) || 0,
+    nome: mascararNomePublico(perfil.nome || ""),
+    contato: perfil.telefone || perfil.whatsapp || ""
+  });
+};
   </script>
 </body>
 </html>
