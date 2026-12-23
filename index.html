@@ -255,6 +255,7 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* Vitrine de empresas em círculos (48px, ilimitada, rolante com seta >) */
     .vitrine-outer {
       position: relative;
       z-index: 15;
@@ -506,6 +507,7 @@
       background: rgba(255, 255, 255, 0.92);
     }
 
+    /* Seções e botões */
     .tela-app { padding: 16px; }
 
     .section-card {
@@ -598,6 +600,7 @@
 
     .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 
+    /* Grade 01 a 100 em 6 colunas com padding inferior seguro de 260px */
     .grid-100 {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -665,6 +668,7 @@
 
     .slot.filled { border-style: solid; background: var(--gold); color: var(--navy); }
 
+    /* Tela Ao Vivo */
     .live-badge-plat {
       background: #08204d;
       color: var(--gold-light);
@@ -752,6 +756,7 @@
       font-size: 12px;
     }
 
+    /* Prévias ao vivo dentro dos modais comerciais */
     .preview-box {
       margin-top: 10px;
       padding: 11px 12px;
@@ -828,6 +833,7 @@
 
     .canal-check input { width: auto; margin: 0; }
 
+    /* Drawer e Modais */
     .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 60; display: none; }
 
     .drawer {
@@ -971,6 +977,7 @@
       white-space: nowrap;
     }
 
+    /* Comprovante digital */
     .comprovante-paper {
       border: 2px dashed var(--navy);
       border-radius: 14px;
@@ -992,6 +999,7 @@
       font-size: 15px;
     }
 
+    /* Rodapé de redes sociais */
     .social-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; text-align: center; }
     .social-footer-title { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 8px; }
     .social-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -1015,6 +1023,7 @@
     .social-link.fb { background: #1877f2; }
     .social-link.yt { background: #dc2626; }
 
+    /* Painel Gerencial ADM */
     .adm-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .adm-kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; }
     .adm-kpi-lbl { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
@@ -1148,7 +1157,7 @@
         </div>
 
         <div class="info-box" style="text-align:center;margin-top:14px;">
-          Sorteio realizado via Loteria Federal • Pagamento processado via Asaas.
+          O sorteio será realizado por canais autorizados pela plataforma e apurado conforme as regras gerais vigentes. • Pagamento processado via Asaas.
         </div>
 
         <footer class="social-footer" aria-label="Redes sociais">
@@ -1298,22 +1307,13 @@
         <div style="font-size:11px;font-weight:800;letter-spacing:.08em;">RESUMO DO PEDIDO (ASAAS PIX)</div>
         <div id="pgto-descricao" style="font-weight:800;margin-top:4px;"></div>
         <div id="pgto-valor" style="font-size:24px;font-weight:900;margin-top:4px;"></div>
-        <div id="pgto-status-api" style="font-size:12px;font-weight:800;margin-top:6px;color:var(--navy);">Status: PENDING</div>
       </div>
-
-      <label for="pgto-cpf">CPF ou CNPJ (obrigatório para PIX Asaas real)</label>
-      <div style="display:flex;gap:8px;">
-        <input id="pgto-cpf" type="text" inputmode="numeric" placeholder="Somente números ou formatado" />
-        <button class="small-btn" type="button" onclick="gerarPixRealAsaas(true)">Gerar PIX</button>
-      </div>
-
       <label for="pgto-cupom">Código de convite ou desconto (opcional)</label>
       <div style="display:flex;gap:8px;">
         <input id="pgto-cupom" type="text" placeholder="Ex: INVEST10" oninput="onCupomInput('pgto', this.value)" />
         <button class="small-btn" type="button" onclick="validarCupomUI('pgto')">Aplicar</button>
       </div>
       <div id="status-cupom-pgto" class="cupom-status"></div>
-
       <div style="display:flex;justify-content:center;margin:14px 0;">
         <canvas id="qr-canvas" width="210" height="210" style="border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;"></canvas>
       </div>
@@ -1323,8 +1323,7 @@
       <label for="pix-code-input">Chave / Código PIX Asaas</label>
       <input id="pix-code-input" type="text" readonly />
       <button class="btn-primary" type="button" onclick="copiarPix()">COPIAR CHAVE PIX</button>
-      <button class="btn-gold" type="button" onclick="consultarStatusPedidoSupabase()">Verificar pagamento (Supabase)</button>
-      <button class="btn-ghost" type="button" onclick="abrirComprovanteUltimoPedido()">🧾 Ver / Salvar Comprovante (PDF)</button>
+      <button class="btn-gold" type="button" onclick="abrirComprovanteUltimoPedido()">🧾 Ver / Salvar Comprovante (PDF)</button>
       <button class="btn-ghost" type="button" onclick="enviarComprovanteWhatsApp()">Enviar comprovante no WhatsApp</button>
     </section>
   </div>
@@ -1373,7 +1372,7 @@
         <div><strong>Código / Cupom:</strong> <span id="comp-cupom">Nenhum</span></div>
         <div><strong>Desconto Aplicado:</strong> <span id="comp-desconto">R$ 0,00</span></div>
         <div><strong>Valor Total:</strong> <span id="comp-valor" style="font-weight:900;color:var(--navy);">R$ 0,00</span></div>
-        <div><strong>Status:</strong> <span id="comp-status">Aguardando confirmação PIX Asaas</span></div>
+        <div><strong>Status:</strong> Aguardando confirmação PIX Asaas</div>
       </div>
       <div style="margin-top:10px;font-size:11px;color:var(--muted);text-align:center;border-top:1px solid #cbd5e1;padding-top:8px;">
         Guarde este código para conferência do seu pedido.
@@ -1391,10 +1390,6 @@
     </div>
     <label for="perfil-nome">Nome</label>
     <input id="perfil-nome" type="text" placeholder="Seu nome" />
-    <label for="perfil-cpf">CPF / CNPJ</label>
-    <input id="perfil-cpf" type="text" inputmode="numeric" placeholder="Somente números ou formatado" />
-    <label for="perfil-telefone">Telefone / WhatsApp</label>
-    <input id="perfil-telefone" type="tel" placeholder="(61) 99999-9999" />
     <label for="perfil-email">E-mail</label>
     <input id="perfil-email" type="email" placeholder="seu@email.com" />
     <label for="perfil-foto-input">Foto</label>
@@ -1617,6 +1612,7 @@
 
     <button class="btn-primary" type="button" onclick="salvarConfigAdm()">Salvar Prêmios, Sorteio e Pacotes</button>
 
+    <!-- Gestão de Códigos de Convite e Desconto -->
     <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
     <div style="font-weight:900;color:var(--navy);">🎟️ Códigos de Convite e Desconto</div>
     <div class="two-cols" style="margin-top:6px;">
@@ -1669,6 +1665,7 @@
     </div>
     <div id="adm-lista-cupons"></div>
 
+    <!-- Transmissão ao Vivo -->
     <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
     <div style="font-weight:900;color:var(--navy);">🔴 Transmissão ao Vivo</div>
     <label for="adm-live-plataforma">Plataforma</label>
@@ -1722,6 +1719,7 @@
     <div style="font-weight:800;color:var(--navy);">Balões cadastrados (máx. 6 ativos na tela)</div>
     <div id="adm-lista-baloes"></div>
 
+    <!-- Preços: Vitrine e Combo Promocional -->
     <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
     <div style="font-weight:900;color:var(--navy);">Preços — Vitrine e Combo Promocional</div>
     <div class="two-cols" style="margin-top:6px;">
@@ -1751,6 +1749,7 @@
     <input id="adm-combo-anual" type="number" step="0.01" min="0.01" />
     <button class="btn-primary" type="button" onclick="salvarPrecosVitrineComboAdm()">Salvar Preços Vitrine e Combo</button>
 
+    <!-- Painel Gerencial ADM -->
     <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;" />
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
       <div style="font-weight:900;color:var(--navy);">Painel Gerencial &amp; Movimentação</div>
@@ -1793,13 +1792,61 @@
 
     <div style="font-weight:800;color:var(--navy);margin-top:12px;">Movimentações detalhadas</div>
     <div id="adm-lista-vendas"></div>
+
+<!-- SEÇÃO 1: AUDITORIA E APURAÇÃO -->
+<div id="adm-auditoria-apuracao" style="margin-top:16px;padding:12px;border:1px solid #d7e0ea;border-radius:10px;background:#f8fafc;">
+  <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Auditoria e Apuração de Sorteio</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <button type="button" onclick="carregarParticipantesPagos()">Carregar Pagos</button>
+    <button type="button" onclick="exportarAuditoriaCSV()">Exportar CSV</button>
+  </div>
+  <div id="adm-auditoria-lista" style="font-size:13px;max-height:150px;overflow-y:auto;margin-bottom:10px;"></div>
+  <input id="adm-bolas-sorteadas" type="text" placeholder="Bolas sorteadas (ex.: 05, 12, 23, 34)" style="width:100%;margin-bottom:8px;padding:8px;box-sizing:border-box;">
+  <button type="button" onclick="apurarGanhadoresAgora()">Apurar Ganhadores</button>
+  <pre id="adm-resultado-apuracao" style="font-size:12px;background:#eef2f7;padding:8px;border-radius:6px;overflow-x:auto;margin-top:8px;"></pre>
+</div>
+
+<!-- SEÇÃO 2: COLABORADORES / AFILIADOS -->
+<div id="adm-colaboradores" style="margin-top:16px;padding:12px;border:1px solid #d7e0ea;border-radius:10px;background:#f8fafc;">
+  <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Colaboradores e Afiliados</div>
+  <input id="colab-nome" type="text" placeholder="Nome completo" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="colab-endereco" type="text" placeholder="Endereço" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="colab-telefone" type="text" placeholder="Telefone / WhatsApp" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="colab-codigo" type="text" placeholder="Código de divulgação (ex.: JOAO10)" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="colab-regras" type="text" placeholder="Regras" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="colab-metas" type="text" placeholder="Metas" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="colab-comissao" type="number" step="0.1" placeholder="Comissão (%)" style="width:100%;margin-bottom:8px;padding:8px;box-sizing:border-box;">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <button type="button" onclick="salvarColaborador()">Salvar Colaborador</button>
+    <button type="button" onclick="listarColaboradores()">Atualizar Lista</button>
+  </div>
+  <div id="adm-lista-colaboradores" style="font-size:13px;max-height:140px;overflow-y:auto;"></div>
+</div>
+
+<!-- SEÇÃO 3: ALUGAR / CRIAR NOVA RIFA (SAAS) -->
+<div id="adm-alugar-rifa" style="margin-top:16px;padding:12px;border:1px solid #d7e0ea;border-radius:10px;background:#f8fafc;">
+  <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Alugar / Criar Nova Rifa</div>
+  <input id="aluguel-slug" type="text" placeholder="Slug do link (ex.: rifa-do-carlos)" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="aluguel-titulo" type="text" placeholder="Título da campanha" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="aluguel-premio" type="text" placeholder="Prêmio" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <select id="aluguel-modelo" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+    <option value="AVULSA">Avulsa (taxa fixa)</option>
+    <option value="MENSAL">Mensal (assinatura)</option>
+  </select>
+  <input id="aluguel-valor" type="number" step="0.01" placeholder="Valor contratado (R$)" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="aluguel-dono" type="text" placeholder="Nome do responsável" style="width:100%;margin-bottom:6px;padding:8px;box-sizing:border-box;">
+  <input id="aluguel-whats" type="text" placeholder="WhatsApp do responsável" style="width:100%;margin-bottom:8px;padding:8px;box-sizing:border-box;">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <button type="button" onclick="criarRifaAlugada()">Criar Rifa</button>
+    <button type="button" onclick="listarRifasAlugadas()">Atualizar Campanhas</button>
+  </div>
+  <div id="adm-lista-rifas" style="font-size:13px;max-height:140px;overflow-y:auto;"></div>
+</div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    const API_URL = "https://invest-money-api.onrender.com";
-
     const CONFIG = {
       whatsapp: "5561993479723",
       senhaAdm: "invest2026",
@@ -1809,7 +1856,193 @@
       dataSorteio: "01/01/2027",
       pixAsaas: "00020101021226890014br.gov.bcb.pix.asaas.investmoney"
     };
+const API_BASE = "https://invest-money-api.onrender.com";
 
+const URL_PARAMS = new URLSearchParams(window.location.search);
+const RIFA_SLUG_ATUAL = (URL_PARAMS.get("rifa") || "principal").trim().toLowerCase();
+const REF_COLABORADOR_ATUAL = (URL_PARAMS.get("ref") || "").trim().toUpperCase();
+
+function mascararNomePublico(nomeCompleto) {
+  const partes = String(nomeCompleto || "").trim().split(/\s+/).filter(Boolean);
+  if (partes.length === 0) return "Participante";
+  if (partes.length === 1) return partes[0];
+  return `${partes[0]} ${partes[partes.length - 1].charAt(0).toUpperCase()}.`;
+}
+
+function mascararContato(contato) {
+  const digitos = String(contato || "").replace(/\D/g, "");
+  if (digitos.length >= 4) return `••••-${digitos.slice(-4)}`;
+  return "••••";
+}
+
+async function apiInvestMoney(rota, options = {}) {
+  const base = String(API_BASE || "").replace(/\/+$/, "");
+  const caminho = rota.startsWith("/") ? rota : `/${rota}`;
+  const resp = await fetch(`${base}${caminho}`, {
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options
+  });
+  const dados = await resp.json().catch(() => ({}));
+  if (!resp.ok) throw new Error(dados.erro || `Erro HTTP ${resp.status}`);
+  return dados;
+}
+
+async function carregarRifaPorSlug() {
+  try {
+    const dados = await apiInvestMoney(`/api/rifas/${encodeURIComponent(RIFA_SLUG_ATUAL)}`);
+    if (dados && dados.rifa) {
+      window.rifaAtual = dados.rifa;
+      if (typeof toast === "function" && RIFA_SLUG_ATUAL !== "principal") {
+        toast(`Campanha ativa: ${dados.rifa.titulo}`);
+      }
+    }
+  } catch (_) {}
+}
+
+async function registrarParticipacaoPendente(payload) {
+  return apiInvestMoney("/api/participacoes/pendente", {
+    method: "POST",
+    body: JSON.stringify({
+      rifa_slug: RIFA_SLUG_ATUAL,
+      ref_codigo: REF_COLABORADOR_ATUAL || payload.ref_codigo || null,
+      ...payload
+    })
+  });
+}
+
+async function carregarParticipantesPagos() {
+  try {
+    const dados = await apiInvestMoney(`/api/participacoes/pagos?rifa=${encodeURIComponent(RIFA_SLUG_ATUAL)}`);
+    window.ultimosParticipantesPagos = Array.isArray(dados.participacoes) ? dados.participacoes : [];
+    const alvo = document.getElementById("adm-auditoria-lista");
+    if (alvo) {
+      alvo.innerHTML = window.ultimosParticipantesPagos.length
+        ? window.ultimosParticipantesPagos.map((p) =>
+            `<div>• <strong>${mascararNomePublico(p.nome)}</strong> (${mascararContato(p.contato)}) — Nºs: ${(p.numeros || []).join(", ")}</div>`
+          ).join("")
+        : "<div>Nenhuma participação paga encontrada.</div>";
+    }
+    if (typeof toast === "function") toast("Participantes pagos carregados.");
+  } catch (err) {
+    if (typeof toast === "function") toast(`Falha ao carregar pagos: ${err.message}`);
+  }
+}
+
+function exportarAuditoriaCSV() {
+  const lista = window.ultimosParticipantesPagos || [];
+  if (!lista.length) {
+    if (typeof toast === "function") toast("Carregue os participantes pagos antes de exportar.");
+    return;
+  }
+  const linhas = [
+    ["rifa_slug", "participante_publico", "contato_mascarado", "numeros", "status"].join(";"),
+    ...lista.map((p) => [
+      RIFA_SLUG_ATUAL,
+      mascararNomePublico(p.nome),
+      mascararContato(p.contato),
+      `"${(p.numeros || []).join(" ")}"`,
+      p.status || "PAID"
+    ].join(";"))
+  ];
+  const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `auditoria-${RIFA_SLUG_ATUAL}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function apurarGanhadoresAgora() {
+  try {
+    const campo = document.getElementById("adm-bolas-sorteadas");
+    const bolas = String(campo ? campo.value : "")
+      .split(/[\s,;]+/)
+      .map((n) => n.trim())
+      .filter(Boolean);
+    const dados = await apiInvestMoney("/api/sorteio/apurar", {
+      method: "POST",
+      body: JSON.stringify({ rifa_slug: RIFA_SLUG_ATUAL, bolas })
+    });
+    const alvo = document.getElementById("adm-resultado-apuracao");
+    if (alvo) alvo.textContent = JSON.stringify(dados, null, 2);
+    if (typeof toast === "function") toast("Apuração concluída.");
+  } catch (err) {
+    if (typeof toast === "function") toast(`Erro na apuração: ${err.message}`);
+  }
+}
+
+async function salvarColaborador() {
+  try {
+    const payload = {
+      nome_completo: document.getElementById("colab-nome")?.value?.trim() || "",
+      endereco: document.getElementById("colab-endereco")?.value?.trim() || "",
+      telefone: document.getElementById("colab-telefone")?.value?.trim() || "",
+      codigo_divulgacao: document.getElementById("colab-codigo")?.value?.trim().toUpperCase() || "",
+      regras: document.getElementById("colab-regras")?.value?.trim() || "",
+      metas: document.getElementById("colab-metas")?.value?.trim() || "",
+      comissao_percentual: Number(document.getElementById("colab-comissao")?.value || 0)
+    };
+    await apiInvestMoney("/api/colaboradores", { method: "POST", body: JSON.stringify(payload) });
+    if (typeof toast === "function") toast("Colaborador salvo.");
+    await listarColaboradores();
+  } catch (err) {
+    if (typeof toast === "function") toast(`Erro ao salvar colaborador: ${err.message}`);
+  }
+}
+
+async function listarColaboradores() {
+  try {
+    const dados = await apiInvestMoney("/api/colaboradores");
+    const alvo = document.getElementById("adm-lista-colaboradores");
+    const lista = Array.isArray(dados.colaboradores) ? dados.colaboradores : [];
+    if (alvo) {
+      alvo.innerHTML = lista.length
+        ? lista.map((c) =>
+            `<div>• <strong>${c.codigo_divulgacao || "-"}</strong> — ${mascararNomePublico(c.nome_completo)} (${c.comissao_percentual || 0}%)</div>`
+          ).join("")
+        : "<div>Nenhum colaborador cadastrado.</div>";
+    }
+  } catch (_) {}
+}
+
+async function criarRifaAlugada() {
+  try {
+    const payload = {
+      slug: document.getElementById("aluguel-slug")?.value?.trim().toLowerCase() || "",
+      titulo: document.getElementById("aluguel-titulo")?.value?.trim() || "",
+      premio: document.getElementById("aluguel-premio")?.value?.trim() || "",
+      modelo_cobranca: document.getElementById("aluguel-modelo")?.value || "AVULSA",
+      valor_contratado: Number(document.getElementById("aluguel-valor")?.value || 0),
+      dono_nome: document.getElementById("aluguel-dono")?.value?.trim() || "",
+      dono_whatsapp: document.getElementById("aluguel-whats")?.value?.trim() || ""
+    };
+    await apiInvestMoney("/api/rifas/alugar", { method: "POST", body: JSON.stringify(payload) });
+    if (typeof toast === "function") toast("Campanha/rifa criada.");
+    await listarRifasAlugadas();
+  } catch (err) {
+    if (typeof toast === "function") toast(`Erro ao criar rifa: ${err.message}`);
+  }
+}
+
+async function listarRifasAlugadas() {
+  try {
+    const dados = await apiInvestMoney("/api/rifas");
+    const alvo = document.getElementById("adm-lista-rifas");
+    const lista = Array.isArray(dados.rifas) ? dados.rifas : [];
+    if (alvo) {
+      alvo.innerHTML = lista.length
+        ? lista.map((r) =>
+            `<div>• <strong>${r.slug}</strong> — ${r.titulo} (${r.modelo_cobranca || "AVULSA"})</div>`
+          ).join("")
+        : "<div>Nenhuma campanha cadastrada.</div>";
+    }
+  } catch (_) {}
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  carregarRifaPorSlug();
+});
     const STORE_KEY = "invest_money_state_v7";
     const MAX_BALOES_TELA = 6;
     const TEMAS_BALAO = ["tema-ouro", "tema-royal", "tema-marinho", "tema-coral", "tema-esmeralda"];
@@ -1838,8 +2071,6 @@
       cuponsUsadosPorPerfil: [],
       perfil: {
         nome: "",
-        cpfCnpj: "",
-        telefone: "",
         email: "",
         foto: "",
         balaoResgatadoKey: "",
@@ -1855,17 +2086,13 @@
       vendas: [],
       ultimoPedido: {
         codigo: "",
-        paymentId: "",
-        status: "PENDING",
         dataHora: "",
         descricao: "",
         subtotal: 0,
         desconto: 0,
         valor: 0,
         cupom: "",
-        escopo: "todos",
-        pixCodigo: "",
-        encodedImage: ""
+        escopo: "todos"
       }
     };
 
@@ -1897,7 +2124,6 @@
               aoVivo: { ...state.aoVivo, ...(parsed.aoVivo || {}) },
               perfil: { ...state.perfil, ...(parsed.perfil || {}) },
               ultimosNumeros: { ...state.ultimosNumeros, ...(parsed.ultimosNumeros || {}) },
-              ultimoPedido: { ...state.ultimoPedido, ...(parsed.ultimoPedido || {}) },
               historicoSorteios: Array.isArray(parsed.historicoSorteios) ? parsed.historicoSorteios : state.historicoSorteios,
               cupons: Array.isArray(parsed.cupons) ? parsed.cupons : state.cupons,
               cuponsUsadosPorPerfil: Array.isArray(parsed.cuponsUsadosPorPerfil) ? parsed.cuponsUsadosPorPerfil : state.cuponsUsadosPorPerfil,
@@ -1923,15 +2149,11 @@
       el.className = ok ? "toast ok" : "toast";
       el.style.display = "block";
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+      toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
     }
 
     function fmtBRL(v) {
       return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function apenasDigitos(v) {
-      return String(v || "").replace(/\D/g, "");
     }
 
     function gerarCodigoPedido(prefixo = "IMP") {
@@ -2050,6 +2272,7 @@
       return tens * p10 + threes * p3 + ones * p1;
     }
 
+    /* Validação local de cupons e convites */
     function validarCupomLocal(codigoRaw, escopo, subtotal) {
       const codigo = String(codigoRaw || "").trim().toUpperCase();
       const sub = Math.max(0, Number(subtotal || 0));
@@ -2158,6 +2381,7 @@
       return { codigo: res.codigo, desconto: res.desconto, totalFinal: res.totalFinal };
     }
 
+    /* CRUD de Cupons na Área ADM */
     function gerarCodigoAutomaticoAdm() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let sufixo = "";
@@ -2238,8 +2462,6 @@
       if (id === "tela-pagamento") {
         const pEl = document.getElementById("pgto-cupom");
         if (pEl) pEl.value = state.cupomRascunho || "";
-        const cpfEl = document.getElementById("pgto-cpf");
-        if (cpfEl) cpfEl.value = state.perfil?.cpfCnpj || "";
       }
       if (id === "tela-aovivo") renderAoVivo();
       if (id === "tela-convite") {
@@ -2608,15 +2830,6 @@
       abrirPagamento(`${state.carrinho.length} jogo(s): ${resumo}`, total, "numeros");
     }
 
-    function resolverSkuParaAsaas(escopo, qtd) {
-      if (escopo === "baloes") return "balao_1";
-      if (escopo === "parceiros") return "parceiros";
-      if (escopo === "vitrine") return "vitrine";
-      if (Number(qtd) === 1) return "numeros_1";
-      if (Number(qtd) === 3) return "numeros_3";
-      return "numeros_10";
-    }
-
     function abrirPagamento(descricao, subtotal, escopo = "todos") {
       const codInput = (state.cupomRascunho || "").trim().toUpperCase();
       const consumo = codInput ? consumirCupomLocal(codInput, escopo, subtotal) : { codigo: "", desconto: 0, totalFinal: Number(subtotal || 0) };
@@ -2625,17 +2838,13 @@
 
       state.ultimoPedido = {
         codigo,
-        paymentId: "",
-        status: "PENDING",
         dataHora,
         descricao,
         subtotal: Number(subtotal || 0),
         desconto: consumo.desconto,
         valor: consumo.totalFinal,
         cupom: consumo.codigo,
-        escopo,
-        pixCodigo: CONFIG.pixAsaas,
-        encodedImage: ""
+        escopo
       };
       state.perfil = state.perfil || {};
       state.perfil.pedidosConcluidos = Number(state.perfil.pedidosConcluidos || 0) + 1;
@@ -2647,15 +2856,11 @@
       const vEl = document.getElementById("pgto-valor");
       const pxEl = document.getElementById("pix-code-input");
       const pcEl = document.getElementById("pgto-cupom");
-      const cpfEl = document.getElementById("pgto-cpf");
       const stEl = document.getElementById("status-cupom-pgto");
-      const stApi = document.getElementById("pgto-status-api");
       if (dEl) dEl.textContent = descricao;
       if (vEl) vEl.textContent = fmtBRL(consumo.totalFinal);
       if (pxEl) pxEl.value = CONFIG.pixAsaas;
       if (pcEl) pcEl.value = consumo.codigo || codInput;
-      if (cpfEl) cpfEl.value = state.perfil.cpfCnpj || "";
-      if (stApi) stApi.textContent = "Gerando PIX real no Asaas...";
       if (stEl) {
         if (consumo.codigo) {
           stEl.className = "cupom-status ok";
@@ -2669,101 +2874,16 @@
       desenharQrCanvas();
       iniciarTimerPix();
       mostrarTela("tela-pagamento");
-      gerarPixRealAsaas(false);
-    }
-
-    async function gerarPixRealAsaas(mostrarAvisoFaltaCpf) {
-      const cpfInput = document.getElementById("pgto-cpf");
-      const doc = apenasDigitos(cpfInput?.value || state.perfil?.cpfCnpj || "");
-      const stApi = document.getElementById("pgto-status-api");
-      const pxEl = document.getElementById("pix-code-input");
-
-      if (doc) {
-        state.perfil.cpfCnpj = doc;
-        saveState();
-        renderPerfil();
-      }
-
-      if (doc.length !== 11 && doc.length !== 14) {
-        if (stApi) stApi.textContent = "Informe CPF (11) ou CNPJ (14) e clique em Gerar PIX.";
-        if (mostrarAvisoFaltaCpf) toast("Informe um CPF ou CNPJ válido.");
-        return;
-      }
-
-      const pedido = state.ultimoPedido || {};
-      const sku = resolverSkuParaAsaas(pedido.escopo, state.qtdDireta);
-      const quantidade = pedido.escopo === "numeros" ? Math.max(1, Number(state.qtdDireta || 1)) : 1;
-
-      if (stApi) stApi.textContent = "Conectando ao Asaas via Render...";
-
-      try {
-        const resp = await fetch(`${API_URL}/api/checkout/pix`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            nome: state.perfil?.nome || "Cliente Invest Money",
-            cpfCnpj: doc,
-            contato: state.perfil?.telefone || "",
-            sku,
-            quantidade,
-            valor: Number(pedido.valor || 0),
-            cupom: pedido.cupom || "",
-            descricao: pedido.descricao || "Invest Money Premiada"
-          })
-        });
-
-        const dados = await resp.json();
-        if (!resp.ok) throw new Error(dados?.erro || `Erro HTTP ${resp.status}`);
-
-        const codigoPix = dados.payload || dados.pixCopiaECola || dados.brCode || CONFIG.pixAsaas;
-        pedido.paymentId = dados.paymentId || "";
-        pedido.status = dados.status || "PENDING";
-        pedido.pixCodigo = codigoPix;
-        pedido.encodedImage = dados.encodedImage || "";
-        state.ultimoPedido = pedido;
-        saveState();
-
-        if (pxEl) pxEl.value = codigoPix;
-        if (stApi) stApi.textContent = `ID: ${pedido.paymentId || "N/A"} • Status: ${pedido.status}`;
-        desenharQrCanvas();
-        toast("PIX real gerado pelo Asaas!", true);
-      } catch (err) {
-        if (stApi) stApi.textContent = `Contingência: ${err.message}`;
-        if (mostrarAvisoFaltaCpf) toast(`Falha na API: ${err.message}`);
-      }
-    }
-
-    async function consultarStatusPedidoSupabase() {
-      const paymentId = state.ultimoPedido?.paymentId;
-      const stApi = document.getElementById("pgto-status-api");
-      if (!paymentId) {
-        toast("Gere um PIX real no Asaas antes de consultar.");
-        return;
-      }
-      if (stApi) stApi.textContent = "Consultando pedidos_pix no Supabase...";
-      try {
-        const resp = await fetch(`${API_URL}/api/pedidos/${encodeURIComponent(paymentId)}`);
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data?.erro || "Erro ao consultar pedido.");
-        state.ultimoPedido.status = data.status || state.ultimoPedido.status;
-        saveState();
-        if (stApi) stApi.textContent = `ID: ${paymentId} • Status: ${state.ultimoPedido.status}`;
-        toast(`Status no Supabase: ${state.ultimoPedido.status}`, state.ultimoPedido.status === "PAID");
-      } catch (err) {
-        if (stApi) stApi.textContent = `Erro na consulta: ${err.message}`;
-        toast(`Erro: ${err.message}`);
-      }
     }
 
     function abrirComprovanteUltimoPedido() {
       const p = state.ultimoPedido || {};
-      document.getElementById("comp-codigo").textContent = p.paymentId || p.codigo || gerarCodigoPedido("IMP");
+      document.getElementById("comp-codigo").textContent = p.codigo || gerarCodigoPedido("IMP");
       document.getElementById("comp-datahora").textContent = p.dataHora || new Date().toLocaleString("pt-BR");
       document.getElementById("comp-descricao").textContent = p.descricao || "-";
       document.getElementById("comp-cupom").textContent = (p.cupom || "").trim() || "Nenhum";
       document.getElementById("comp-desconto").textContent = fmtBRL(p.desconto || 0);
       document.getElementById("comp-valor").textContent = fmtBRL(p.valor || 0);
-      document.getElementById("comp-status").textContent = p.status === "PAID" ? "Pago (PAID)" : "Aguardando confirmação PIX Asaas";
       abrirModal("modal-comprovante");
     }
 
@@ -2785,20 +2905,6 @@
       const c = document.getElementById("qr-canvas");
       if (!c || !c.getContext) return;
       const ctx = c.getContext("2d");
-
-      const base64Img = state.ultimoPedido?.encodedImage;
-      if (base64Img) {
-        const img = new Image();
-        img.onload = () => {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, c.width, c.height);
-          ctx.drawImage(img, 8, 8, c.width - 16, c.height - 16);
-        };
-        img.src = `data:image/png;base64,${base64Img}`;
-        return;
-      }
-
-      const pixAtual = state.ultimoPedido?.pixCodigo || CONFIG.pixAsaas;
       const size = 25, quietZone = 2, totalCells = size + quietZone * 2;
       const cell = Math.floor(Math.min(c.width, c.height) / totalCells);
       const offset = Math.floor((c.width - cell * totalCells) / 2);
@@ -2833,7 +2939,7 @@
         reserved[i][6] = true; matrix[i][6] = i % 2 === 0;
       }
 
-      const seedStr = `${pixAtual}|${state.ultimoPedido.descricao}|${Number(state.ultimoPedido.valor || 0).toFixed(2)}`;
+      const seedStr = `${CONFIG.pixAsaas}|${state.ultimoPedido.descricao}|${Number(state.ultimoPedido.valor || 0).toFixed(2)}`;
       let hash = 2166136261;
       for (let i = 0; i < seedStr.length; i++) { hash ^= seedStr.charCodeAt(i); hash = Math.imul(hash, 16777619); }
       for (let r = 0; r < size; r++) {
@@ -2873,14 +2979,10 @@
       } catch (e) {}
     }
 
-    function copiarPix() {
-      const atual = document.getElementById("pix-code-input")?.value || state.ultimoPedido?.pixCodigo || CONFIG.pixAsaas;
-      copiarTextoSeguro(atual);
-      toast("Chave PIX Asaas copiada!", true);
-    }
+    function copiarPix() { copiarTextoSeguro(CONFIG.pixAsaas); toast("Chave PIX Asaas copiada!", true); }
 
     function enviarComprovanteWhatsApp() {
-      const cod = state.ultimoPedido.paymentId || state.ultimoPedido.codigo || "IMP";
+      const cod = state.ultimoPedido.codigo || "IMP";
       const cupom = state.ultimoPedido.cupom ? ` | Código: ${state.ultimoPedido.cupom} (-${fmtBRL(state.ultimoPedido.desconto || 0)})` : "";
       const txt = encodeURIComponent(`Olá! Pedido ${cod} — Invest Money Premiada: ${state.ultimoPedido.descricao} (${fmtBRL(state.ultimoPedido.valor)})${cupom}.`);
       window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${txt}`, "_blank");
@@ -2908,20 +3010,14 @@
 
     function salvarPerfil() {
       state.perfil.nome = document.getElementById("perfil-nome")?.value.trim() || "";
-      state.perfil.cpfCnpj = apenasDigitos(document.getElementById("perfil-cpf")?.value || "");
-      state.perfil.telefone = document.getElementById("perfil-telefone")?.value.trim() || "";
       state.perfil.email = document.getElementById("perfil-email")?.value.trim() || "";
       saveState(); renderPerfil(); fecharModais(); toast("Perfil salvo!", true);
     }
 
     function renderPerfil() {
       const nEl = document.getElementById("perfil-nome");
-      const cpfEl = document.getElementById("perfil-cpf");
-      const telEl = document.getElementById("perfil-telefone");
       const eEl = document.getElementById("perfil-email");
       if (nEl) nEl.value = state.perfil.nome || "";
-      if (cpfEl) cpfEl.value = state.perfil.cpfCnpj || "";
-      if (telEl) telEl.value = state.perfil.telefone || "";
       if (eEl) eEl.value = state.perfil.email || "";
       const img = document.getElementById("hdr-avatar-img");
       const fb = document.getElementById("hdr-avatar-fallback");
